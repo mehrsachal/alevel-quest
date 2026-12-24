@@ -203,7 +203,7 @@ function renderLearn() {
       });
       html += '</div>';
     });
-    if (empty.length) html += `<details class="empty-topics"><summary>${empty.length} more ${empty.length === 1 ? 'subtopic' : 'subtopics'} with no questions yet</summary><ul>${empty.map(t => `<li>${esc(t.code)} ${esc(t.title)}</li>`).join('')}</ul></details>`;
+    if (empty.length) html += `<details class="empty-topics"><summary>${empty.length}${withItems.length ? ' more' : ''} ${empty.length === 1 ? 'subtopic' : 'subtopics'} with no questions yet</summary><ul>${empty.map(t => `<li>${esc(t.code)} ${esc(t.title)}</li>`).join('')}</ul></details>`;
     return html;
   }).join('');
   const due = store.dueItems(data.itemsFor(s.code)).length;
@@ -240,6 +240,8 @@ function unitPopover(btn) {
     <p>${esc(data.topicTitle(u.subject, u.topic))} · ${u.items.length} questions${info.crowns ? ` · level ${info.crowns}/5` : ''}</p>
     ${locked ? '<p>Finish the lesson before this one to unlock it.</p><button class="btn small" data-jump style="width:100%">Unlock anyway</button>' : `<button class="btn" data-start>${info.crowns ? (info.crowns >= 5 ? 'Practise' : 'Next level') : 'Start'} +${unitXP(u)} XP</button>`}</div>`);
   pop.onclick = e => e.stopPropagation();
+  $$('.node-wrap.open').forEach(w => w.classList.remove('open'));
+  btn.parentElement.classList.add('open');
   btn.parentElement.appendChild(pop);
   pop.querySelector('[data-start]')?.addEventListener('click', () => go('#/lesson/' + encodeURIComponent(u.id)));
   pop.querySelector('[data-jump]')?.addEventListener('click', () => go('#/lesson/' + encodeURIComponent(u.id)));

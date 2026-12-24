@@ -218,3 +218,5 @@ textarea.field { font-size: 16px; resize: vertical; margin-top: 14px; }
 .revitem.warn { border-color: var(--orange); }
 .revitem .stem { font-size: 15px; max-height: 180px; overflow: auto; }
 .revitem select, .revitem input { font-size: 14px; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg2); color: var(--text); }
+.path { padding-top: 30px; }
+.node-wrap.open { z-index: 25; }
