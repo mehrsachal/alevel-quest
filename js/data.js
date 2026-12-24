@@ -13,7 +13,11 @@ export const subjectInfo = code => SUBJECTS.find(s => s.code === code);
 
 const CACHE_KEY = 'alq-items-cache-v1';
 const syllabi = {};
-let items = [], source = 'none', loadedAt = 0;
+let pool = [], items = [], source = 'none', loadedAt = 0;
+// Which questions to show: 'both', 'papers' (your imported past papers) or 'practice' (Claude-written).
+export const showing = () => store.get().show || 'both';
+function applyFilter() { const f = showing(); items = pool.filter(i => f === 'both' || (f === 'papers' ? i.source === 'import' : i.source !== 'import')); }
+export function setShowing(f) { store.set({ show: f }); applyFilter(); }
 
 export async function loadSyllabi() {
   await Promise.all(SUBJECTS.map(async s => {
@@ -139,7 +143,7 @@ async function fetchRemote() {
 }
 async function fetchSample() {
   const r = await fetch('data/sample.json');
-  return (await r.json()).items.map(normalise).filter(valid);
+  return (await r.json()).items.map(normalise).filter(valid).map(i => ({ ...i, source: 'practice' }));
 }
 
 // Your imported past-paper questions (private rows), with diagram links signed for a week.
@@ -155,15 +159,15 @@ async function fetchMine() {
   const items = rows.map(r => ({ ...r.item, id: r.id, paperId: r.paper_id, code: r.code, subject: r.subject, topic: r.topic || r.item.topic, difficulty: r.difficulty || r.item.difficulty || 3, marks: r.marks || r.item.marks || 1, sort: r.sort ?? r.item.sort ?? 0, source: 'import' }));
   return (await signImages(items)).filter(valid);
 }
-const includeOriginals = () => !!store.get().originals;
+const includeOriginals = () => true;
 
 // Load from cache first (fast, offline), then refresh from Supabase.
 export async function loadItems({ onUpdate } = {}) {
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
-    if (cached?.items) { items = cached.items; source = cached.source; loadedAt = cached.at; }
+    if (cached?.items) { pool = cached.items; source = cached.source; loadedAt = cached.at; applyFilter(); }
   } catch { /* ignore */ }
-  if (!items.length && includeOriginals()) { items = await fetchSample(); source = 'sample'; }
+  if (!pool.length) { pool = await fetchSample(); source = 'sample'; applyFilter(); }
   refresh().then(changed => changed && onUpdate && onUpdate()).catch(() => {});
   return items;
 }
@@ -175,19 +179,20 @@ export async function refresh() {
     if (!originals.length) originals = await fetchSample();
   }
   if (!ok) return false;
-  const next = [...mine, ...originals];
+  const next = [...mine, ...originals.map(i => ({ ...i, source: 'practice' }))];
   const sig = JSON.stringify(next.map(i => i.id));
-  const changed = sig !== JSON.stringify(items.map(i => i.id)) || source !== 'supabase';
-  items = next; source = 'supabase'; loadedAt = Date.now();
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items, source, at: loadedAt })); } catch { /* storage full: keep in memory */ }
+  const changed = sig !== JSON.stringify(pool.map(i => i.id)) || source !== 'supabase';
+  pool = next; source = 'supabase'; loadedAt = Date.now(); applyFilter();
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items: pool, source, at: loadedAt })); } catch { /* storage full: keep in memory */ }
   return changed;
 }
-export function setItems(list) { items = list; }
+export function setItems(list) { pool = list; applyFilter(); }
 export function clearCache() { try { localStorage.setItem(CACHE_KEY, 'null'); } catch { /* */ } }
-export const contentSource = () => ({ source, loadedAt, count: items.length, mine: items.filter(i => i.source === 'import').length });
+export const contentSource = () => ({ source, loadedAt, count: pool.length, mine: pool.filter(i => i.source === 'import').length, practice: pool.filter(i => i.source !== 'import').length });
 export const allItems = () => items;
+export const poolItems = () => pool;
 export const itemsFor = (subject, topic) => items.filter(i => i.subject === subject && (!topic || i.topic === topic || i.topic.startsWith(topic + '.')));
-export const itemById = id => items.find(i => i.id === id);
+export const itemById = id => pool.find(i => i.id === id);
 
 // ---------- topics and the lesson path ----------
 export function topicTree(subject) {

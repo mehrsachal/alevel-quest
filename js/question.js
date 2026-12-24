@@ -16,6 +16,11 @@ export function exprToTeX(s) {
   return t;
 }
 
+// Past-paper questions show their code; Claude-written ones say so plainly.
+export function itemTag(item) {
+  if (item.source === 'import') return `<span class="pill code">📄 ${esc(item.code || 'Past paper')}${item.marks ? ` · ${item.marks} mark${item.marks > 1 ? 's' : ''}` : ''}</span>`;
+  return '<span class="pill practice">✏️ Practice question · not from a past paper</span>';
+}
 export function answerHTML(item) {
   switch (item.type) {
     case 'mcq': case 'truefalse': return rich(item.choices[item.answer], true);
@@ -161,7 +166,7 @@ export function mountQuestion(host, item, { onChange, showType = true } = {}) {
   host.innerHTML = '';
   const wrap = document.createElement('div');
   const ctxHTML = item.context ? `<details class="context" ${item.part === 'a' || !item.part ? 'open' : ''}><summary>Question ${esc(String(item.q ?? ''))} context</summary>${rich(item.context)}</details>` : '';
-  const codeChip = item.code ? `<span class="pill code">${esc(item.code)}${item.marks ? ` · ${item.marks} mark${item.marks > 1 ? 's' : ''}` : ''}</span>` : '';
+  const codeChip = itemTag(item);
   wrap.innerHTML = `${showType ? `<div class="qtype">${TYPE_LABEL[item.type] || ''}</div>` : ''}${codeChip}${ctxHTML}<div class="stem">${rich(item.stem)}${item.stemMedia ? rich(item.stemMedia) : ''}</div>${safeSVG(item.svg) ? `<div class="diagram">${safeSVG(item.svg)}</div>` : ''}`;
   host.appendChild(wrap);
 

@@ -1,7 +1,7 @@
 import * as store from './store.js';
 import * as data from './data.js';
 import * as supa from './supa.js';
-import { mountQuestion, markResponse, answerHTML, TYPE_LABEL } from './question.js';
+import { mountQuestion, markResponse, answerHTML, TYPE_LABEL, itemTag } from './question.js';
 import { h, $, $$, toast, modal, confirmBox, sound, confetti, fmtTime, pct } from './ui.js';
 import { md, esc, rich } from './render.js';
 import * as importer from './importer.js';
@@ -211,19 +211,25 @@ function renderLearn() {
   const none = !data.itemsFor(s.code).length;
   const main = shell('', `${none ? `<div class="card center"><div style="font-size:48px">📄</div><h2>Add your first ${s.name} paper</h2>
       <p class="muted small">Import a past paper and its mark scheme. Every question becomes a lesson on its topic, tagged with its code, ready for practice and mocks.</p>
-      <button class="btn green" data-go="#/import">Import a paper</button>${store.get().originals ? '' : '<button class="btn plain small" data-orig>Or try Claude\'s practice questions</button>'}</div>` : ''}
-    ${src.mine === 0 && !none ? `<div class="card small row"><span style="font-size:24px">📄</span><div class="grow"><b>These are Claude's practice questions.</b> <span class="muted">Import your past papers to practise the real thing.</span></div><button class="btn small" data-go="#/import" style="width:auto">Import</button></div>` : ''}
+      <button class="btn green" data-go="#/import">Import a paper</button>${data.showing() === 'papers' && src.practice ? '<button class="btn plain small" data-show="both">Show Claude\'s practice questions too</button>' : ''}</div>` : ''}
+    ${filterBar()}
+    ${src.mine === 0 && !none ? `<div class="card small row"><span style="font-size:24px">✏️</span><div class="grow"><b>These are Claude's practice questions, not past-paper ones.</b> <span class="muted">Import your past papers to practise the real thing too.</span></div><button class="btn small" data-go="#/import" style="width:auto">Import</button></div>` : ''}
     ${due ? `<div class="card tap row" data-go="#/review/go"><span style="font-size:28px">🔁</span><div class="grow"><b>${due} ${due === 1 ? 'question' : 'questions'} to review</b><div class="muted small">Keep them fresh before you forget</div></div><span>›</span></div>` : ''}
     ${goalCard()}
     ${sections}`);
   $$('[data-go]', main).forEach(c => (c.onclick = () => go(c.dataset.go)));
-  $('[data-orig]', main)?.addEventListener('click', async () => { store.set({ originals: true }); await data.refresh(); route(); });
+  bindFilter(main);
   $$('.node', main).forEach(b => (b.onclick = e => { e.stopPropagation(); unitPopover(b); }));
   const cur = $('.node.current', main);
   if (cur && !sessionStorage.getItem('alq-scrolled-' + s.code)) { cur.scrollIntoView({ block: 'center' }); sessionStorage.setItem('alq-scrolled-' + s.code, '1'); }
   const off = () => $$('.pop', main).forEach(p => p.remove());
   document.addEventListener('click', off); cleanup.push(() => document.removeEventListener('click', off));
 }
+function filterBar() {
+  const f = data.showing();
+  return `<div class="seg" role="tablist">${[['both', 'All questions'], ['papers', '📄 Past papers'], ['practice', '✏️ Practice']].map(([k, l]) => `<button data-show="${k}" class="${f === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+}
+function bindFilter(root) { $$('[data-show]', root).forEach(b => (b.onclick = () => { data.setShowing(b.dataset.show); route(); })); }
 function goalCard() {
   const st = store.get(), x = store.todayXP();
   return `<div class="card row"><span style="font-size:28px">${x >= st.goal ? '🏆' : '🎯'}</span><div class="grow"><b>Daily goal</b> <span class="muted small">${x} / ${st.goal} XP</span><div class="bar gold" style="margin-top:6px"><i style="width:${Math.min(100, x / st.goal * 100)}%"></i></div></div></div>`;
@@ -454,7 +460,7 @@ function weakTopics(subject, seen) {
 // ---------- papers: your imported past papers, code search, mocks ----------
 let papersCache = null;
 async function loadPapers(force) { if (!user) return []; if (papersCache && !force) return papersCache; try { papersCache = await importer.listPapers(); } catch (e) { console.warn(e); papersCache = papersCache || []; } return papersCache; }
-const itemsOfPaper = pid => data.allItems().filter(i => i.paperId === pid).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+const itemsOfPaper = pid => data.poolItems().filter(i => i.paperId === pid).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
 
 async function renderPapers() {
   const s = subj();
@@ -575,7 +581,7 @@ function selfMarkMock(results, meta) {
   const pend = results.filter(r => r.pending);
   applyTheme();
   app.innerHTML = `<main class="screen full"><h1>Mark your written answers</h1><p class="muted">Compare each answer with the mark scheme and pick the marks you'd get.</p>
-    ${pend.map((r, k) => `<div class="card"><div class="row"><span class="pill code">${esc(r.it.code || 'Question')}</span></div><div class="stem">${rich(r.it.stem)}</div>
+    ${pend.map((r, k) => `<div class="card"><div class="row">${itemTag(r.it)}</div><div class="stem">${rich(r.it.stem)}</div>
       <p class="small"><b>Your answer:</b> ${r.response ? esc(r.response) : '<span class="muted">(blank)</span>'}</p>
       <div class="ms small">${answerHTML(r.it)}</div>
       <div class="row wrap" style="margin-top:8px">${Array.from({ length: r.total + 1 }, (_, m) => `<button class="key" data-k="${k}" data-m="${m}">${m}</button>`).join('')}<span class="muted small">/ ${r.total}</span></div></div>`).join('')}
@@ -603,8 +609,8 @@ function finishMock(results, { subject, compNo, title, startedAt, timeUp }) {
     <p class="muted">${timeUp ? 'Time\'s up. ' : ''}${p}% · roughly ${band} (a rough guide, not official grade boundaries) · +${xp} XP</p></div>
     <h3>By topic</h3>${[...by.entries()].sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([t, [e, tt]]) => `<div class="mrow"><span class="t">${esc(t)} ${esc(data.topicTitle(subject, t))}</span><div class="bar ${e / tt >= .7 ? '' : 'gold'}"><i style="width:${pct(e / tt)}%"></i></div><span class="pc">${e}/${tt}</span></div>`).join('')}
     <h3>Your answers</h3>
-    ${results.map((r, i) => `<details class="card"><summary class="row"><b class="grow">${r.correct ? '✅' : r.earned ? '🟡' : '❌'} ${esc(r.it.code || 'Question ' + (i + 1))}</b><span class="pill">${r.earned}/${r.total}</span></summary>
-      <div class="stem">${rich(r.it.stem)}</div>${r.it.type === 'multistep' ? r.it.steps.map((s2, k) => `<p><b>Step ${k + 1}:</b> ${answerHTML(s2)}</p>`).join('') : `<div><b>Answer:</b> ${answerHTML(r.it)}</div>`}
+    ${results.map((r, i) => `<details class="card"><summary class="row"><b class="grow">${r.correct ? '✅' : r.earned ? '🟡' : '❌'} ${esc(r.it.source === 'import' ? r.it.code : 'Question ' + (i + 1))}</b><span class="pill">${r.earned}/${r.total}</span></summary>
+      ${itemTag(r.it)}<div class="stem">${rich(r.it.stem)}</div>${r.it.type === 'multistep' ? r.it.steps.map((s2, k) => `<p><b>Step ${k + 1}:</b> ${answerHTML(s2)}</p>`).join('') : `<div><b>Answer:</b> ${answerHTML(r.it)}</div>`}
       ${r.it.solution ? md('**Worked solution.** ' + r.it.solution) : ''}${r.it.explanation ? md('**Why:** ' + r.it.explanation) : ''}</details>`).join('')}
     <button class="btn green" onclick="location.hash='#/mock'">Done</button></main>`;
 }
@@ -636,8 +642,8 @@ async function renderFind(q) {
       let qs = await find.questionsFor(p.id);
       if (parsed.q) qs = qs.filter(x => find.qNum(x) === parsed.q && (!parsed.part || String(x.part).toLowerCase().startsWith(parsed.part)));
       html += `<div class="card"><b>${esc(find.paperLabel(p))}</b> <span class="muted small">index only</span>${qs.slice(0, 20).map(x => {
-        const code = x.qb_topics?.code || ''; const its = data.itemsFor(parsed.subject, code).filter(i => Math.abs(i.difficulty - (x.difficulty || 3)) <= 1);
-        return `<div class="mrow"><span class="t">Q${esc(x.question_no)}${x.part ? '(' + esc(x.part) + ')' : ''} · ${esc(code)} ${esc(x.qb_topics?.title || '')}</span><span class="pill">${x.marks ?? '?'} mk · diff ${x.difficulty ?? '?'}</span>${its.length ? `<button class="btn small" data-sim="${esc(code)}|${x.difficulty || 3}" style="width:auto">Similar</button>` : ''}</div>`;
+        const code = x.qb_topics?.code || ''; const its = data.itemsFor(parsed.subject, code).filter(i => Math.abs(i.difficulty - (x.difficulty || 3)) <= 1); const nPrac = its.filter(i => i.source !== 'import').length;
+        return `<div class="mrow"><span class="t">Q${esc(x.question_no)}${x.part ? '(' + esc(x.part) + ')' : ''} · ${esc(code)} ${esc(x.qb_topics?.title || '')}</span><span class="pill">${x.marks ?? '?'} mk · diff ${x.difficulty ?? '?'}</span>${its.length ? `<button class="btn small" data-sim="${esc(code)}|${x.difficulty || 3}" style="width:auto">Similar (${its.length - nPrac} past, ${nPrac} practice)</button>` : ''}</div>`;
       }).join('') || '<p class="muted small">No matching question in the index.</p>'}
       ${p.qp_url ? `<p class="small"><a href="${esc(p.qp_url)}" target="_blank" rel="noopener">Question paper PDF</a>${p.ms_url ? ` · <a href="${esc(p.ms_url)}" target="_blank" rel="noopener">Mark scheme</a>` : ''}</p>` : ''}</div>`;
     }
@@ -872,8 +878,8 @@ function renderProfile() {
       <div class="switch"><span>Hearts<br><span class="muted small">Lose a heart for each mistake</span></span><input type="checkbox" data-hearts ${st.heartsOn ? 'checked' : ''}></div>
       <div class="switch"><span>Sound effects</span><input type="checkbox" data-sound ${st.sound ? 'checked' : ''}></div>
       <div class="switch" style="border:0"><span>Subject</span><button class="btn small ghost" data-subj>${subj().name}</button></div></div>
-    <div class="card"><h3>Questions</h3><p class="muted small">${src.mine} from your imported papers${src.count - src.mine ? `, ${src.count - src.mine} written by Claude` : ''}${src.loadedAt ? '. Updated ' + new Date(src.loadedAt).toLocaleString() : ''}.</p>
-      <div class="switch"><span>Claude's practice questions<br><span class="muted small">Original questions mixed in with your papers</span></span><input type="checkbox" data-orig ${st.originals ? 'checked' : ''}></div>
+    <div class="card"><h3>Questions</h3><p class="muted small">${src.mine} from your imported papers, ${src.practice} practice questions written by Claude${src.loadedAt ? '. Updated ' + new Date(src.loadedAt).toLocaleString() : ''}.</p>
+      <div class="switch"><span>Show<br><span class="muted small">Practice questions are marked ✏️; past-paper ones show their code</span></span><select class="field" data-showsel style="width:auto">${[['both', 'All questions'], ['papers', 'Past papers only'], ['practice', 'Practice only']].map(([k, l]) => `<option value="${k}" ${data.showing() === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <button class="btn small ghost" data-refresh style="margin-top:10px">Check for new questions</button></div>
     <div class="card"><h3>Paper import</h3><p class="muted small">Your OpenRouter key reads the papers you import. It's kept only on this phone.</p>
       <label class="lbl">OpenRouter key</label><input class="field" data-key type="password" placeholder="${importer.getKey() ? 'Saved on this phone' : 'sk-or-…'}" autocomplete="off">
@@ -886,7 +892,7 @@ function renderProfile() {
   $('[data-up]', main)?.addEventListener('click', () => go('#/auth/signup'));
   $('[data-out]', main)?.addEventListener('click', async () => { await supa.push(true); await supa.signOut(); user = null; papersCache = null; data.clearCache(); data.setItems([]); toast('Signed out. Progress stays on this phone.'); route(); });
   $('[data-sync]', main)?.addEventListener('click', async () => { try { await supa.pull(); toast('Synced'); route(); } catch (e) { toast('Sync failed: ' + (e.message || e)); } });
-  $('[data-orig]', main).onchange = async e => { store.set({ originals: e.target.checked }); await data.refresh(); route(); };
+  $('[data-showsel]', main).onchange = e => { data.setShowing(e.target.value); route(); };
   $('[data-savekey]', main).onclick = () => { const k = $('[data-key]', main).value.trim(); if (k) importer.setKey(k); importer.setModel($('[data-model]', main).value.trim()); toast('Saved on this phone'); route(); };
   $('[data-clearkey]', main)?.addEventListener('click', () => { importer.setKey(''); toast('Key removed'); route(); });
   $('[data-goal]', main).onchange = e => store.set({ goal: +e.target.value });

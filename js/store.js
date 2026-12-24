@@ -17,7 +17,7 @@ function fresh() {
     streak: { count: 0, best: 0, lastDay: null },
     hearts: { n: MAX_HEARTS, since: Date.now() }, heartsOn: true,
     items: {}, units: {}, mocks: [], attempts: [],
-    subject: null, sound: true, onboarded: false, originals: false,
+    subject: null, sound: true, onboarded: false, show: 'both',
   };
 }
 
