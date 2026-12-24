@@ -1,0 +1,442 @@
+{
+ "subject": {
+  "code": "9709",
+  "name": "Mathematics",
+  "syllabus_years": "2026-2027",
+  "syllabus_url": "https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf"
+ },
+ "components": [
+  {
+   "component": 1,
+   "name": "Pure Mathematics 1",
+   "level": "AS",
+   "duration_min": 110,
+   "total_marks": 75,
+   "question_format": "structured",
+   "weighting": "60% of AS Level; 30% of A Level",
+   "structure": {
+    "questions": "about 10-12",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. Compulsory for AS and A Level. Topics P1.1-P1.8."
+   }
+  },
+  {
+   "component": 2,
+   "name": "Pure Mathematics 2",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 50,
+   "question_format": "structured",
+   "weighting": "40% of AS Level; not available for A Level",
+   "structure": {
+    "questions": "about 6-8",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. AS Level only (Papers 1+2); cannot be taken in the same series as Paper 3. Topics P2.1-P2.6."
+   }
+  },
+  {
+   "component": 3,
+   "name": "Pure Mathematics 3",
+   "level": "A",
+   "duration_min": 110,
+   "total_marks": 75,
+   "question_format": "structured",
+   "weighting": "30% of A Level",
+   "structure": {
+    "questions": "about 9-11",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. Compulsory for A Level. Knowledge of Paper 1 content assumed. Topics P3.1-P3.9."
+   }
+  },
+  {
+   "component": 4,
+   "name": "Mechanics",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 50,
+   "question_format": "structured",
+   "weighting": "40% of AS Level; 20% of A Level",
+   "structure": {
+    "questions": "about 6-8",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. AS (with Paper 1) or A Level (with Papers 1, 3, 5). Cannot be combined with Paper 6. Topics M1.1-M1.5."
+   }
+  },
+  {
+   "component": 5,
+   "name": "Probability & Statistics 1",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 50,
+   "question_format": "structured",
+   "weighting": "40% of AS Level; 20% of A Level",
+   "structure": {
+    "questions": "about 6-8",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. Compulsory for A Level; AS option with Paper 1. Topics S1.1-S1.5."
+   }
+  },
+  {
+   "component": 6,
+   "name": "Probability & Statistics 2",
+   "level": "A",
+   "duration_min": 75,
+   "total_marks": 50,
+   "question_format": "structured",
+   "weighting": "20% of A Level",
+   "structure": {
+    "questions": "about 6-8",
+    "notes": "Written paper, externally assessed, structured questions of varied length; candidates answer all questions. A Level only (with Papers 1, 3, 5); knowledge of Paper 5 content assumed; cannot be combined with Paper 4. Topics S2.1-S2.5."
+   }
+  }
+ ],
+ "topics": [
+  {
+   "code": "P1",
+   "title": "Pure Mathematics 1",
+   "level": "AS",
+   "parent": null,
+   "sort": 1,
+   "description": "Paper 1: core pure maths - algebra, functions, geometry, trigonometry, series and basic calculus."
+  },
+  {
+   "code": "P1.1",
+   "title": "Quadratics",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 1,
+   "description": "Completing the square, discriminant, quadratic equations and inequalities, and linear-quadratic simultaneous equations."
+  },
+  {
+   "code": "P1.2",
+   "title": "Functions",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 2,
+   "description": "Domain and range, one-one functions, inverse and composite functions, and graph transformations."
+  },
+  {
+   "code": "P1.3",
+   "title": "Coordinate geometry",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 3,
+   "description": "Straight lines and circles: gradients, distances, midpoints, equations and intersections."
+  },
+  {
+   "code": "P1.4",
+   "title": "Circular measure",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 4,
+   "description": "Radian measure, arc length and sector area."
+  },
+  {
+   "code": "P1.5",
+   "title": "Trigonometry",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 5,
+   "description": "Graphs and exact values of sin, cos, tan, principal values, basic identities and solving trig equations."
+  },
+  {
+   "code": "P1.6",
+   "title": "Series",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 6,
+   "description": "Binomial expansion for positive integer powers, arithmetic and geometric progressions, sums to infinity."
+  },
+  {
+   "code": "P1.7",
+   "title": "Differentiation",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 7,
+   "description": "Derivatives of powers, chain rule, tangents and normals, rates of change, and stationary points."
+  },
+  {
+   "code": "P1.8",
+   "title": "Integration",
+   "level": "AS",
+   "parent": "P1",
+   "sort": 8,
+   "description": "Integration as the reverse of differentiation, definite and improper integrals, areas and volumes of revolution."
+  },
+  {
+   "code": "P2",
+   "title": "Pure Mathematics 2",
+   "level": "AS",
+   "parent": null,
+   "sort": 2,
+   "description": "Paper 2 (AS only): further algebra, exponentials, trigonometry, calculus and numerical methods."
+  },
+  {
+   "code": "P2.1",
+   "title": "Algebra",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 1,
+   "description": "Modulus function, polynomial division, factor and remainder theorems."
+  },
+  {
+   "code": "P2.2",
+   "title": "Logarithmic and exponential functions",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 2,
+   "description": "Laws of logarithms, e^x and ln x, equations with unknown indices, and linearising data."
+  },
+  {
+   "code": "P2.3",
+   "title": "Trigonometry",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 3,
+   "description": "sec, cosec and cot, compound and double angle formulae, and the R cos/sin form."
+  },
+  {
+   "code": "P2.4",
+   "title": "Differentiation",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 4,
+   "description": "Derivatives of e^x, ln x and trig functions; product, quotient, parametric and implicit differentiation."
+  },
+  {
+   "code": "P2.5",
+   "title": "Integration",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 5,
+   "description": "Integrating exponentials, 1/(ax+b) and trig functions, and the trapezium rule."
+  },
+  {
+   "code": "P2.6",
+   "title": "Numerical solution of equations",
+   "level": "AS",
+   "parent": "P2",
+   "sort": 6,
+   "description": "Locating roots by sign change and solving equations by iteration."
+  },
+  {
+   "code": "P3",
+   "title": "Pure Mathematics 3",
+   "level": "A",
+   "parent": null,
+   "sort": 3,
+   "description": "Paper 3 (A Level): advanced pure maths including vectors, differential equations and complex numbers."
+  },
+  {
+   "code": "P3.1",
+   "title": "Algebra",
+   "level": "A",
+   "parent": "P3",
+   "sort": 1,
+   "description": "Modulus, polynomial division, partial fractions and binomial expansion for rational powers."
+  },
+  {
+   "code": "P3.2",
+   "title": "Logarithmic and exponential functions",
+   "level": "A",
+   "parent": "P3",
+   "sort": 2,
+   "description": "Logarithm laws, e^x and ln x, exponential equations and linear reduction of data."
+  },
+  {
+   "code": "P3.3",
+   "title": "Trigonometry",
+   "level": "A",
+   "parent": "P3",
+   "sort": 3,
+   "description": "Reciprocal trig functions, compound and double angles, R-form and proving identities."
+  },
+  {
+   "code": "P3.4",
+   "title": "Differentiation",
+   "level": "A",
+   "parent": "P3",
+   "sort": 4,
+   "description": "Product, quotient, parametric and implicit differentiation, including the derivative of arctan x."
+  },
+  {
+   "code": "P3.5",
+   "title": "Integration",
+   "level": "A",
+   "parent": "P3",
+   "sort": 5,
+   "description": "Standard integrals, partial fractions, f'(x)/f(x), integration by parts and by substitution, trapezium rule."
+  },
+  {
+   "code": "P3.6",
+   "title": "Numerical solution of equations",
+   "level": "A",
+   "parent": "P3",
+   "sort": 6,
+   "description": "Sign-change root location and convergent iterative formulae."
+  },
+  {
+   "code": "P3.7",
+   "title": "Vectors",
+   "level": "A",
+   "parent": "P3",
+   "sort": 7,
+   "description": "Vector operations in 2D/3D, scalar product, angles, and equations of lines (parallel, intersecting, skew)."
+  },
+  {
+   "code": "P3.8",
+   "title": "Differential equations",
+   "level": "A",
+   "parent": "P3",
+   "sort": 8,
+   "description": "Forming first-order equations and solving them by separating variables with initial conditions."
+  },
+  {
+   "code": "P3.9",
+   "title": "Complex numbers",
+   "level": "A",
+   "parent": "P3",
+   "sort": 9,
+   "description": "Cartesian and polar forms, Argand diagrams, arithmetic, square roots, roots of polynomials and loci."
+  },
+  {
+   "code": "M1",
+   "title": "Mechanics",
+   "level": "AS",
+   "parent": null,
+   "sort": 4,
+   "description": "Paper 4: forces, kinematics, momentum, Newton's laws, and energy, work and power."
+  },
+  {
+   "code": "M1.1",
+   "title": "Forces and equilibrium",
+   "level": "AS",
+   "parent": "M1",
+   "sort": 1,
+   "description": "Resolving forces, equilibrium of a particle, friction and limiting equilibrium, Newton's third law."
+  },
+  {
+   "code": "M1.2",
+   "title": "Kinematics of motion in a straight line",
+   "level": "AS",
+   "parent": "M1",
+   "sort": 2,
+   "description": "Displacement, velocity, acceleration, motion graphs, calculus methods and suvat equations."
+  },
+  {
+   "code": "M1.3",
+   "title": "Momentum",
+   "level": "AS",
+   "parent": "M1",
+   "sort": 3,
+   "description": "Conservation of linear momentum in direct collisions, including coalescence."
+  },
+  {
+   "code": "M1.4",
+   "title": "Newton's laws of motion",
+   "level": "AS",
+   "parent": "M1",
+   "sort": 4,
+   "description": "Applying F = ma to particles, inclined planes, connected particles and pulleys."
+  },
+  {
+   "code": "M1.5",
+   "title": "Energy, work and power",
+   "level": "AS",
+   "parent": "M1",
+   "sort": 5,
+   "description": "Work by a constant force, kinetic and potential energy, work-energy principle and power."
+  },
+  {
+   "code": "S1",
+   "title": "Probability & Statistics 1",
+   "level": "AS",
+   "parent": null,
+   "sort": 5,
+   "description": "Paper 5: data representation, counting, probability, discrete distributions and the normal distribution."
+  },
+  {
+   "code": "S1.1",
+   "title": "Representation of data",
+   "level": "AS",
+   "parent": "S1",
+   "sort": 1,
+   "description": "Statistical diagrams, cumulative frequency, measures of central tendency and spread, mean and standard deviation."
+  },
+  {
+   "code": "S1.2",
+   "title": "Permutations and combinations",
+   "level": "AS",
+   "parent": "S1",
+   "sort": 2,
+   "description": "Counting arrangements and selections, with repetition and restrictions."
+  },
+  {
+   "code": "S1.3",
+   "title": "Probability",
+   "level": "AS",
+   "parent": "S1",
+   "sort": 3,
+   "description": "Addition and multiplication rules, mutually exclusive and independent events, conditional probability."
+  },
+  {
+   "code": "S1.4",
+   "title": "Discrete random variables",
+   "level": "AS",
+   "parent": "S1",
+   "sort": 4,
+   "description": "Probability distributions, expectation and variance, binomial and geometric distributions."
+  },
+  {
+   "code": "S1.5",
+   "title": "The normal distribution",
+   "level": "AS",
+   "parent": "S1",
+   "sort": 5,
+   "description": "Normal probabilities via standardising, and normal approximation to the binomial with continuity correction."
+  },
+  {
+   "code": "S2",
+   "title": "Probability & Statistics 2",
+   "level": "A",
+   "parent": null,
+   "sort": 6,
+   "description": "Paper 6 (A Level): Poisson, linear combinations, continuous variables, sampling and hypothesis testing."
+  },
+  {
+   "code": "S2.1",
+   "title": "The Poisson distribution",
+   "level": "A",
+   "parent": "S2",
+   "sort": 1,
+   "description": "Poisson probabilities, mean and variance, and its use to approximate binomial; normal approximation to Poisson."
+  },
+  {
+   "code": "S2.2",
+   "title": "Linear combinations of random variables",
+   "level": "A",
+   "parent": "S2",
+   "sort": 2,
+   "description": "Expectation and variance of aX+b and aX+bY, and sums of independent normal or Poisson variables."
+  },
+  {
+   "code": "S2.3",
+   "title": "Continuous random variables",
+   "level": "A",
+   "parent": "S2",
+   "sort": 3,
+   "description": "Probability density functions, probabilities, mean, variance, median and percentiles."
+  },
+  {
+   "code": "S2.4",
+   "title": "Sampling and estimation",
+   "level": "A",
+   "parent": "S2",
+   "sort": 4,
+   "description": "Random sampling, distribution of the sample mean, Central Limit Theorem, unbiased estimates and confidence intervals."
+  },
+  {
+   "code": "S2.5",
+   "title": "Hypothesis tests",
+   "level": "A",
+   "parent": "S2",
+   "sort": 5,
+   "description": "One- and two-tailed tests, significance levels, Type I and II errors, tests for binomial, Poisson and normal means."
+  }
+ ]
+}

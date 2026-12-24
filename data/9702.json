@@ -1,0 +1,895 @@
+{
+ "subject": {
+  "code": "9702",
+  "name": "Physics",
+  "syllabus_years": "2025-2027",
+  "syllabus_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf"
+ },
+ "components": [
+  {
+   "component": 1,
+   "name": "Multiple Choice",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 40,
+   "question_format": "mcq",
+   "weighting": "31% AS / 15.5% A",
+   "structure": {
+    "questions": 40,
+    "marks_each": 1,
+    "options": 4,
+    "notes": "40 four-option multiple-choice items on AS content; tests AO1 and AO2."
+   }
+  },
+  {
+   "component": 2,
+   "name": "AS Level Structured Questions",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 60,
+   "question_format": "structured",
+   "weighting": "46% AS / 23% A",
+   "structure": {
+    "questions": "typically 6-8 (not fixed by syllabus)",
+    "marks_each": "variable",
+    "all_compulsory": true,
+    "notes": "Structured short-answer and calculation questions on AS content, answered on the paper; tests AO1 and AO2."
+   }
+  },
+  {
+   "component": 3,
+   "name": "Advanced Practical Skills",
+   "level": "AS",
+   "duration_min": 120,
+   "total_marks": 40,
+   "question_format": "practical",
+   "weighting": "23% AS / 11.5% A",
+   "structure": {
+    "questions": 2,
+    "marks_each": 20,
+    "minutes_each": 60,
+    "notes": "Q1: collect data, plot a graph and draw conclusions. Q2: carry out an inaccurate method, then evaluate it and suggest improvements. Tests AO3."
+   }
+  },
+  {
+   "component": 4,
+   "name": "A Level Structured Questions",
+   "level": "A",
+   "duration_min": 120,
+   "total_marks": 100,
+   "question_format": "structured",
+   "weighting": "38.5% A",
+   "structure": {
+    "questions": "typically 10-12 (not fixed by syllabus)",
+    "marks_each": "variable",
+    "all_compulsory": true,
+    "notes": "Structured questions on A Level content (topics 12-25), which may draw on AS knowledge; tests AO1 and AO2."
+   }
+  },
+  {
+   "component": 5,
+   "name": "Planning, Analysis and Evaluation",
+   "level": "A",
+   "duration_min": 75,
+   "total_marks": 30,
+   "question_format": "planning_analysis",
+   "weighting": "11.5% A",
+   "structure": {
+    "questions": 2,
+    "marks_each": 15,
+    "all_compulsory": true,
+    "notes": "Q1: plan an experiment, with a labelled diagram and extended writing. Q2: analyse given data (often via a log/linear graph), determine a constant and estimate its uncertainty. Tests AO3."
+   }
+  }
+ ],
+ "topics": [
+  {
+   "code": "1",
+   "title": "Physical quantities and units",
+   "level": "AS",
+   "parent": null,
+   "sort": 1,
+   "description": "Measurement, SI units, uncertainty and vector handling underpinning all physics."
+  },
+  {
+   "code": "1.1",
+   "title": "Physical quantities",
+   "level": "AS",
+   "parent": "1",
+   "sort": 1,
+   "description": "Quantities as numerical magnitude plus unit; making sensible estimates."
+  },
+  {
+   "code": "1.2",
+   "title": "SI units",
+   "level": "AS",
+   "parent": "1",
+   "sort": 2,
+   "description": "SI base units, derived units, prefixes and checking homogeneity of equations."
+  },
+  {
+   "code": "1.3",
+   "title": "Errors and uncertainties",
+   "level": "AS",
+   "parent": "1",
+   "sort": 3,
+   "description": "Systematic vs random errors, precision vs accuracy, combining uncertainties."
+  },
+  {
+   "code": "1.4",
+   "title": "Scalars and vectors",
+   "level": "AS",
+   "parent": "1",
+   "sort": 4,
+   "description": "Distinguishing scalars and vectors; adding, subtracting and resolving vectors."
+  },
+  {
+   "code": "2",
+   "title": "Kinematics",
+   "level": "AS",
+   "parent": null,
+   "sort": 2,
+   "description": "Describing straight-line motion with graphs and equations."
+  },
+  {
+   "code": "2.1",
+   "title": "Equations of motion",
+   "level": "AS",
+   "parent": "2",
+   "sort": 1,
+   "description": "Displacement, velocity, acceleration graphs, suvat equations and projectile motion."
+  },
+  {
+   "code": "3",
+   "title": "Dynamics",
+   "level": "AS",
+   "parent": null,
+   "sort": 3,
+   "description": "Forces, Newton's laws and momentum."
+  },
+  {
+   "code": "3.1",
+   "title": "Momentum and Newton's laws of motion",
+   "level": "AS",
+   "parent": "3",
+   "sort": 1,
+   "description": "Mass, weight, momentum and Newton's three laws; F = ma and F as rate of change of momentum."
+  },
+  {
+   "code": "3.2",
+   "title": "Non-uniform motion",
+   "level": "AS",
+   "parent": "3",
+   "sort": 2,
+   "description": "Drag and air resistance, terminal velocity and motion in a uniform gravitational field with resistance."
+  },
+  {
+   "code": "3.3",
+   "title": "Linear momentum and its conservation",
+   "level": "AS",
+   "parent": "3",
+   "sort": 3,
+   "description": "Conservation of momentum in 1D/2D collisions; elastic and inelastic interactions."
+  },
+  {
+   "code": "4",
+   "title": "Forces, density and pressure",
+   "level": "AS",
+   "parent": null,
+   "sort": 4,
+   "description": "Moments, equilibrium, density and fluid pressure."
+  },
+  {
+   "code": "4.1",
+   "title": "Turning effects of forces",
+   "level": "AS",
+   "parent": "4",
+   "sort": 1,
+   "description": "Moments, couples, torque and centre of gravity."
+  },
+  {
+   "code": "4.2",
+   "title": "Equilibrium of forces",
+   "level": "AS",
+   "parent": "4",
+   "sort": 2,
+   "description": "Conditions for equilibrium and vector triangles for coplanar forces."
+  },
+  {
+   "code": "4.3",
+   "title": "Density and pressure",
+   "level": "AS",
+   "parent": "4",
+   "sort": 3,
+   "description": "Density, pressure, p = ρgh and upthrust (Archimedes' principle)."
+  },
+  {
+   "code": "5",
+   "title": "Work, energy and power",
+   "level": "AS",
+   "parent": null,
+   "sort": 5,
+   "description": "Work done, energy transfers, efficiency and power."
+  },
+  {
+   "code": "5.1",
+   "title": "Energy conservation",
+   "level": "AS",
+   "parent": "5",
+   "sort": 1,
+   "description": "Work as force times displacement, conservation of energy, efficiency and power P = Fv."
+  },
+  {
+   "code": "5.2",
+   "title": "Gravitational potential energy and kinetic energy",
+   "level": "AS",
+   "parent": "5",
+   "sort": 2,
+   "description": "Derivation and use of mgh and ½mv² in energy problems."
+  },
+  {
+   "code": "6",
+   "title": "Deformation of solids",
+   "level": "AS",
+   "parent": null,
+   "sort": 6,
+   "description": "How materials respond to tensile and compressive forces."
+  },
+  {
+   "code": "6.1",
+   "title": "Stress and strain",
+   "level": "AS",
+   "parent": "6",
+   "sort": 1,
+   "description": "Hooke's law, spring constant, stress, strain and the Young modulus."
+  },
+  {
+   "code": "6.2",
+   "title": "Elastic and plastic behaviour",
+   "level": "AS",
+   "parent": "6",
+   "sort": 2,
+   "description": "Elastic vs plastic deformation, elastic limit and strain energy from force-extension graphs."
+  },
+  {
+   "code": "7",
+   "title": "Waves",
+   "level": "AS",
+   "parent": null,
+   "sort": 7,
+   "description": "Properties and behaviour of progressive waves including sound and light."
+  },
+  {
+   "code": "7.1",
+   "title": "Progressive waves",
+   "level": "AS",
+   "parent": "7",
+   "sort": 1,
+   "description": "Wave terms, v = fλ, intensity and using a CRO to measure frequency."
+  },
+  {
+   "code": "7.2",
+   "title": "Transverse and longitudinal waves",
+   "level": "AS",
+   "parent": "7",
+   "sort": 2,
+   "description": "Comparing transverse and longitudinal waves and their graphical representation."
+  },
+  {
+   "code": "7.3",
+   "title": "Doppler effect for sound waves",
+   "level": "AS",
+   "parent": "7",
+   "sort": 3,
+   "description": "Observed frequency shift for a moving source and stationary observer."
+  },
+  {
+   "code": "7.4",
+   "title": "Electromagnetic spectrum",
+   "level": "AS",
+   "parent": "7",
+   "sort": 4,
+   "description": "Regions of the EM spectrum, wavelength ranges and speed in a vacuum."
+  },
+  {
+   "code": "7.5",
+   "title": "Polarisation",
+   "level": "AS",
+   "parent": "7",
+   "sort": 5,
+   "description": "Polarisation of transverse waves and Malus's law."
+  },
+  {
+   "code": "8",
+   "title": "Superposition",
+   "level": "AS",
+   "parent": null,
+   "sort": 8,
+   "description": "Combining waves: stationary waves, diffraction and interference."
+  },
+  {
+   "code": "8.1",
+   "title": "Stationary waves",
+   "level": "AS",
+   "parent": "8",
+   "sort": 1,
+   "description": "Formation of stationary waves, nodes/antinodes and measuring wavelength."
+  },
+  {
+   "code": "8.2",
+   "title": "Diffraction",
+   "level": "AS",
+   "parent": "8",
+   "sort": 2,
+   "description": "Diffraction through gaps and around obstacles."
+  },
+  {
+   "code": "8.3",
+   "title": "Interference",
+   "level": "AS",
+   "parent": "8",
+   "sort": 3,
+   "description": "Coherence, path/phase difference, two-source interference and the double-slit equation."
+  },
+  {
+   "code": "8.4",
+   "title": "The diffraction grating",
+   "level": "AS",
+   "parent": "8",
+   "sort": 4,
+   "description": "Grating equation d sinθ = nλ and determining wavelength."
+  },
+  {
+   "code": "9",
+   "title": "Electricity",
+   "level": "AS",
+   "parent": null,
+   "sort": 9,
+   "description": "Charge, current, potential difference, resistance and resistivity."
+  },
+  {
+   "code": "9.1",
+   "title": "Electric current",
+   "level": "AS",
+   "parent": "9",
+   "sort": 1,
+   "description": "Current as flow of charge, quantisation of charge and I = Anvq."
+  },
+  {
+   "code": "9.2",
+   "title": "Potential difference and power",
+   "level": "AS",
+   "parent": "9",
+   "sort": 2,
+   "description": "Definitions of p.d. and e.m.f. and electrical power equations."
+  },
+  {
+   "code": "9.3",
+   "title": "Resistance and resistivity",
+   "level": "AS",
+   "parent": "9",
+   "sort": 3,
+   "description": "Ohm's law, I-V characteristics, resistivity, LDRs and thermistors."
+  },
+  {
+   "code": "10",
+   "title": "D.C. circuits",
+   "level": "AS",
+   "parent": null,
+   "sort": 10,
+   "description": "Analysing direct-current circuits."
+  },
+  {
+   "code": "10.1",
+   "title": "Practical circuits",
+   "level": "AS",
+   "parent": "10",
+   "sort": 1,
+   "description": "Circuit symbols, e.m.f. vs p.d., internal resistance."
+  },
+  {
+   "code": "10.2",
+   "title": "Kirchhoff's laws",
+   "level": "AS",
+   "parent": "10",
+   "sort": 2,
+   "description": "Conservation of charge and energy in circuits; series and parallel resistor combinations."
+  },
+  {
+   "code": "10.3",
+   "title": "Potential dividers",
+   "level": "AS",
+   "parent": "10",
+   "sort": 3,
+   "description": "Potential divider circuits, sensors and potentiometers for comparing p.d.s."
+  },
+  {
+   "code": "11",
+   "title": "Particle physics",
+   "level": "AS",
+   "parent": null,
+   "sort": 11,
+   "description": "Atomic structure, radioactivity and fundamental particles."
+  },
+  {
+   "code": "11.1",
+   "title": "Atoms, nuclei and radiation",
+   "level": "AS",
+   "parent": "11",
+   "sort": 1,
+   "description": "Alpha scattering, nuclear model, isotopes, decay equations and properties of α, β, γ."
+  },
+  {
+   "code": "11.2",
+   "title": "Fundamental particles",
+   "level": "AS",
+   "parent": "11",
+   "sort": 2,
+   "description": "Quarks, hadrons, leptons, antiparticles and quark changes in beta decay."
+  },
+  {
+   "code": "12",
+   "title": "Motion in a circle",
+   "level": "A",
+   "parent": null,
+   "sort": 12,
+   "description": "Uniform circular motion and the forces causing it."
+  },
+  {
+   "code": "12.1",
+   "title": "Kinematics of uniform circular motion",
+   "level": "A",
+   "parent": "12",
+   "sort": 1,
+   "description": "Radians, angular displacement and angular speed."
+  },
+  {
+   "code": "12.2",
+   "title": "Centripetal acceleration",
+   "level": "A",
+   "parent": "12",
+   "sort": 2,
+   "description": "Centripetal acceleration and force, a = rω² = v²/r."
+  },
+  {
+   "code": "13",
+   "title": "Gravitational fields",
+   "level": "A",
+   "parent": null,
+   "sort": 13,
+   "description": "Gravitational forces, fields and potential for point masses and orbits."
+  },
+  {
+   "code": "13.1",
+   "title": "Gravitational field",
+   "level": "A",
+   "parent": "13",
+   "sort": 1,
+   "description": "Field as force per unit mass and field-line representation."
+  },
+  {
+   "code": "13.2",
+   "title": "Gravitational force between point masses",
+   "level": "A",
+   "parent": "13",
+   "sort": 2,
+   "description": "Newton's law of gravitation and circular orbits, including geostationary orbits."
+  },
+  {
+   "code": "13.3",
+   "title": "Gravitational field of a point mass",
+   "level": "A",
+   "parent": "13",
+   "sort": 3,
+   "description": "g = GM/r² and approximately constant g near Earth's surface."
+  },
+  {
+   "code": "13.4",
+   "title": "Gravitational potential",
+   "level": "A",
+   "parent": "13",
+   "sort": 4,
+   "description": "Gravitational potential φ = -GM/r and gravitational potential energy."
+  },
+  {
+   "code": "14",
+   "title": "Temperature",
+   "level": "A",
+   "parent": null,
+   "sort": 14,
+   "description": "Thermal equilibrium, temperature scales and heat capacities."
+  },
+  {
+   "code": "14.1",
+   "title": "Thermal equilibrium",
+   "level": "A",
+   "parent": "14",
+   "sort": 1,
+   "description": "Energy transfer from hotter to colder regions and thermal equilibrium."
+  },
+  {
+   "code": "14.2",
+   "title": "Temperature scales",
+   "level": "A",
+   "parent": "14",
+   "sort": 2,
+   "description": "Thermodynamic (kelvin) scale, absolute zero and thermometric properties."
+  },
+  {
+   "code": "14.3",
+   "title": "Specific heat capacity and specific latent heat",
+   "level": "A",
+   "parent": "14",
+   "sort": 3,
+   "description": "Defining and measuring specific heat capacity and specific latent heat."
+  },
+  {
+   "code": "15",
+   "title": "Ideal gases",
+   "level": "A",
+   "parent": null,
+   "sort": 15,
+   "description": "The ideal gas laws and kinetic theory."
+  },
+  {
+   "code": "15.1",
+   "title": "The mole",
+   "level": "A",
+   "parent": "15",
+   "sort": 1,
+   "description": "Amount of substance, Avogadro constant and molar quantities."
+  },
+  {
+   "code": "15.2",
+   "title": "Equation of state",
+   "level": "A",
+   "parent": "15",
+   "sort": 2,
+   "description": "Ideal gas equation pV = nRT = NkT."
+  },
+  {
+   "code": "15.3",
+   "title": "Kinetic theory of gases",
+   "level": "A",
+   "parent": "15",
+   "sort": 3,
+   "description": "Kinetic model assumptions, pV = ⅓Nm<c²> and mean kinetic energy related to temperature."
+  },
+  {
+   "code": "16",
+   "title": "Thermodynamics",
+   "level": "A",
+   "parent": null,
+   "sort": 16,
+   "description": "Internal energy and the first law of thermodynamics."
+  },
+  {
+   "code": "16.1",
+   "title": "Internal energy",
+   "level": "A",
+   "parent": "16",
+   "sort": 1,
+   "description": "Internal energy as sum of random kinetic and potential energies of molecules."
+  },
+  {
+   "code": "16.2",
+   "title": "The first law of thermodynamics",
+   "level": "A",
+   "parent": "16",
+   "sort": 2,
+   "description": "ΔU = q + W, work done by/on a gas and applying the first law."
+  },
+  {
+   "code": "17",
+   "title": "Oscillations",
+   "level": "A",
+   "parent": null,
+   "sort": 17,
+   "description": "Simple harmonic motion, its energy and damping/resonance."
+  },
+  {
+   "code": "17.1",
+   "title": "Simple harmonic oscillations",
+   "level": "A",
+   "parent": "17",
+   "sort": 1,
+   "description": "Defining SHM, a = -ω²x and displacement/velocity/acceleration equations and graphs."
+  },
+  {
+   "code": "17.2",
+   "title": "Energy in simple harmonic motion",
+   "level": "A",
+   "parent": "17",
+   "sort": 2,
+   "description": "Interchange of kinetic and potential energy in SHM."
+  },
+  {
+   "code": "17.3",
+   "title": "Damped and forced oscillations, resonance",
+   "level": "A",
+   "parent": "17",
+   "sort": 3,
+   "description": "Light, critical and heavy damping; forced oscillations and resonance."
+  },
+  {
+   "code": "18",
+   "title": "Electric fields",
+   "level": "A",
+   "parent": null,
+   "sort": 18,
+   "description": "Electric forces, fields and potential."
+  },
+  {
+   "code": "18.1",
+   "title": "Electric fields and field lines",
+   "level": "A",
+   "parent": "18",
+   "sort": 1,
+   "description": "Field strength as force per unit positive charge and field-line diagrams."
+  },
+  {
+   "code": "18.2",
+   "title": "Uniform electric fields",
+   "level": "A",
+   "parent": "18",
+   "sort": 2,
+   "description": "E = ΔV/Δd and motion of charged particles in uniform fields."
+  },
+  {
+   "code": "18.3",
+   "title": "Electric force between point charges",
+   "level": "A",
+   "parent": "18",
+   "sort": 3,
+   "description": "Coulomb's law for point charges."
+  },
+  {
+   "code": "18.4",
+   "title": "Electric field of a point charge",
+   "level": "A",
+   "parent": "18",
+   "sort": 4,
+   "description": "E = Q/(4πε₀r²) for a point charge."
+  },
+  {
+   "code": "18.5",
+   "title": "Electric potential",
+   "level": "A",
+   "parent": "18",
+   "sort": 5,
+   "description": "Electric potential, potential energy and the potential gradient relationship."
+  },
+  {
+   "code": "19",
+   "title": "Capacitance",
+   "level": "A",
+   "parent": null,
+   "sort": 19,
+   "description": "Capacitors, stored energy and discharge."
+  },
+  {
+   "code": "19.1",
+   "title": "Capacitors and capacitance",
+   "level": "A",
+   "parent": "19",
+   "sort": 1,
+   "description": "C = Q/V and capacitors in series and parallel."
+  },
+  {
+   "code": "19.2",
+   "title": "Energy stored in a capacitor",
+   "level": "A",
+   "parent": "19",
+   "sort": 2,
+   "description": "W = ½QV from the area under a p.d.-charge graph."
+  },
+  {
+   "code": "19.3",
+   "title": "Discharging a capacitor",
+   "level": "A",
+   "parent": "19",
+   "sort": 3,
+   "description": "Exponential discharge through a resistor and the time constant RC."
+  },
+  {
+   "code": "20",
+   "title": "Magnetic fields",
+   "level": "A",
+   "parent": null,
+   "sort": 20,
+   "description": "Magnetic fields, forces on currents and charges, and induction."
+  },
+  {
+   "code": "20.1",
+   "title": "Concept of a magnetic field",
+   "level": "A",
+   "parent": "20",
+   "sort": 1,
+   "description": "Magnetic fields as regions of force and field-line patterns."
+  },
+  {
+   "code": "20.2",
+   "title": "Force on a current-carrying conductor",
+   "level": "A",
+   "parent": "20",
+   "sort": 2,
+   "description": "F = BIL sinθ, Fleming's left-hand rule and defining magnetic flux density."
+  },
+  {
+   "code": "20.3",
+   "title": "Force on a moving charge",
+   "level": "A",
+   "parent": "20",
+   "sort": 3,
+   "description": "F = BQv sinθ, charged particle paths, velocity selection and the Hall voltage."
+  },
+  {
+   "code": "20.4",
+   "title": "Magnetic fields due to currents",
+   "level": "A",
+   "parent": "20",
+   "sort": 4,
+   "description": "Field patterns of wires, coils and solenoids; effect of ferrous cores; forces between currents."
+  },
+  {
+   "code": "20.5",
+   "title": "Electromagnetic induction",
+   "level": "A",
+   "parent": "20",
+   "sort": 5,
+   "description": "Magnetic flux, flux linkage, Faraday's and Lenz's laws and induced e.m.f."
+  },
+  {
+   "code": "21",
+   "title": "Alternating currents",
+   "level": "A",
+   "parent": null,
+   "sort": 21,
+   "description": "Characteristics of a.c. and converting a.c. to d.c."
+  },
+  {
+   "code": "21.1",
+   "title": "Characteristics of alternating currents",
+   "level": "A",
+   "parent": "21",
+   "sort": 1,
+   "description": "Period, frequency, peak and r.m.s. values and mean power in a resistive load."
+  },
+  {
+   "code": "21.2",
+   "title": "Rectification and smoothing",
+   "level": "A",
+   "parent": "21",
+   "sort": 2,
+   "description": "Half-wave and full-wave (bridge) rectification and smoothing with a capacitor."
+  },
+  {
+   "code": "22",
+   "title": "Quantum physics",
+   "level": "A",
+   "parent": null,
+   "sort": 22,
+   "description": "Photons, the photoelectric effect, wave-particle duality and atomic energy levels."
+  },
+  {
+   "code": "22.1",
+   "title": "Energy and momentum of a photon",
+   "level": "A",
+   "parent": "22",
+   "sort": 1,
+   "description": "E = hf and photon momentum p = E/c; the electronvolt."
+  },
+  {
+   "code": "22.2",
+   "title": "Photoelectric effect",
+   "level": "A",
+   "parent": "22",
+   "sort": 2,
+   "description": "Threshold frequency, work function and Einstein's photoelectric equation."
+  },
+  {
+   "code": "22.3",
+   "title": "Wave-particle duality",
+   "level": "A",
+   "parent": "22",
+   "sort": 3,
+   "description": "Electron diffraction as evidence of wave nature; de Broglie wavelength."
+  },
+  {
+   "code": "22.4",
+   "title": "Energy levels in atoms and line spectra",
+   "level": "A",
+   "parent": "22",
+   "sort": 4,
+   "description": "Discrete energy levels, emission and absorption line spectra and hf = E1 - E2."
+  },
+  {
+   "code": "23",
+   "title": "Nuclear physics",
+   "level": "A",
+   "parent": null,
+   "sort": 23,
+   "description": "Binding energy and the mathematics of radioactive decay."
+  },
+  {
+   "code": "23.1",
+   "title": "Mass defect and nuclear binding energy",
+   "level": "A",
+   "parent": "23",
+   "sort": 1,
+   "description": "E = mc², mass defect, binding energy per nucleon, fission and fusion."
+  },
+  {
+   "code": "23.2",
+   "title": "Radioactive decay",
+   "level": "A",
+   "parent": "23",
+   "sort": 2,
+   "description": "Random, spontaneous decay, activity, decay constant, half-life and exponential decay."
+  },
+  {
+   "code": "24",
+   "title": "Medical physics",
+   "level": "A",
+   "parent": null,
+   "sort": 24,
+   "description": "Physics of ultrasound, X-ray and PET imaging."
+  },
+  {
+   "code": "24.1",
+   "title": "Production and use of ultrasound",
+   "level": "A",
+   "parent": "24",
+   "sort": 1,
+   "description": "Piezoelectric transducers, acoustic impedance, reflection and attenuation of ultrasound."
+  },
+  {
+   "code": "24.2",
+   "title": "Production and use of X-rays",
+   "level": "A",
+   "parent": "24",
+   "sort": 2,
+   "description": "X-ray production, attenuation, image contrast and CT scanning."
+  },
+  {
+   "code": "24.3",
+   "title": "PET scanning",
+   "level": "A",
+   "parent": "24",
+   "sort": 3,
+   "description": "Tracers, positron-electron annihilation and gamma detection in PET imaging."
+  },
+  {
+   "code": "25",
+   "title": "Astronomy and cosmology",
+   "level": "A",
+   "parent": null,
+   "sort": 25,
+   "description": "Measuring stellar distances and sizes, and evidence for an expanding universe."
+  },
+  {
+   "code": "25.1",
+   "title": "Standard candles",
+   "level": "A",
+   "parent": "25",
+   "sort": 1,
+   "description": "Luminosity, radiant flux intensity and standard candles for distance."
+  },
+  {
+   "code": "25.2",
+   "title": "Stellar radii",
+   "level": "A",
+   "parent": "25",
+   "sort": 2,
+   "description": "Wien's displacement law and Stefan-Boltzmann law to estimate stellar radii."
+  },
+  {
+   "code": "25.3",
+   "title": "Hubble's law and the Big Bang theory",
+   "level": "A",
+   "parent": "25",
+   "sort": 3,
+   "description": "Redshift, Hubble's law and evidence for the Big Bang."
+  }
+ ]
+}

@@ -1,0 +1,887 @@
+{
+ "items": [
+  {
+   "id": "s-phy-1.2-01",
+   "subject": "9702",
+   "topic": "1.2",
+   "unit_title": "SI base units",
+   "type": "mcq",
+   "difficulty": 1,
+   "stem": "Which of these is an SI **base** quantity?",
+   "choices": [
+    "Force",
+    "Charge",
+    "Electric current",
+    "Energy"
+   ],
+   "answer": 2,
+   "hint": "There are seven base quantities. Most quantities are built from them.",
+   "solution": "The seven SI base quantities are mass, length, time, current, temperature, amount of substance and luminous intensity. Electric current (ampere) is one of them.",
+   "explanation": "Force, charge and energy are derived: charge is $A\\,s$, force is $kg\\,m\\,s^{-2}$.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-phy-1.2-02",
+   "subject": "9702",
+   "topic": "1.2",
+   "unit_title": "SI base units",
+   "type": "mcq",
+   "difficulty": 2,
+   "stem": "The newton expressed in SI base units is:",
+   "choices": [
+    "$kg\\,m\\,s^{-1}$",
+    "$kg\\,m\\,s^{-2}$",
+    "$kg\\,m^{2}\\,s^{-2}$",
+    "$kg\\,m^{-1}\\,s^{-2}$"
+   ],
+   "answer": 1,
+   "hint": "Use $F = ma$.",
+   "solution": "$F=ma$, so the unit is $kg \\times m\\,s^{-2} = kg\\,m\\,s^{-2}$.",
+   "explanation": "Always go back to a defining equation to find base units.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-1.2-03",
+   "subject": "9702",
+   "topic": "1.2",
+   "unit_title": "SI base units",
+   "type": "mcq",
+   "difficulty": 3,
+   "stem": "Power is the rate of doing work. What are the SI base units of power?",
+   "choices": [
+    "$kg\\,m^{2}\\,s^{-3}$",
+    "$kg\\,m^{2}\\,s^{-2}$",
+    "$kg\\,m\\,s^{-3}$",
+    "$kg\\,m^{2}\\,s^{-1}$"
+   ],
+   "answer": 0,
+   "hint": "Work = force × distance, then divide by time.",
+   "solution": "$W = Fd \\to kg\\,m^2\\,s^{-2}$. Dividing by time gives $kg\\,m^2\\,s^{-3}$.",
+   "explanation": "Watts are joules per second.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-phy-1.2-04",
+   "subject": "9702",
+   "topic": "1.2",
+   "unit_title": "SI base units",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "Convert $450\\,\\text{nm}$ to metres. Give your answer in standard form, e.g. `4.5e-7`.",
+   "answer": 4.5e-07,
+   "tolerance_pct": 0.5,
+   "units": [
+    "m"
+   ],
+   "require_unit": false,
+   "hint": "nano means $10^{-9}$.",
+   "solution": "$450 \\times 10^{-9} = 4.5 \\times 10^{-7}\\,m$.",
+   "explanation": "Learn the prefixes from pico ($10^{-12}$) to tera ($10^{12}$).",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-1.3-01",
+   "subject": "9702",
+   "topic": "1.3",
+   "unit_title": "Uncertainty basics",
+   "type": "mcq",
+   "difficulty": 1,
+   "stem": "A reading that is consistently too high because a meter was not zeroed is an example of:",
+   "choices": [
+    "A random error",
+    "A systematic error",
+    "Precision",
+    "Parallax only"
+   ],
+   "answer": 1,
+   "hint": "Does it shift every reading by the same amount?",
+   "solution": "A zero error shifts every reading the same way, so it is systematic.",
+   "explanation": "Systematic errors affect accuracy; random errors affect precision.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-phy-1.3-02",
+   "subject": "9702",
+   "topic": "1.3",
+   "unit_title": "Uncertainty basics",
+   "type": "numeric",
+   "difficulty": 3,
+   "stem": "A wire has length $(2.00 \\pm 0.02)\\,m$ and diameter $(0.50 \\pm 0.01)\\,mm$. What is the percentage uncertainty in its cross-sectional area? (Enter a number, no % sign.)",
+   "answer": 4,
+   "tolerance": 0.05,
+   "hint": "Area depends on $d^2$, so its percentage uncertainty doubles.",
+   "solution": "% uncertainty in $d$ = $0.01/0.50 \\times 100 = 2\\%$. Area $\\propto d^2$, so $2 \\times 2 = 4\\%$.",
+   "explanation": "Powers multiply percentage uncertainties.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-phy-1.3-03",
+   "subject": "9702",
+   "topic": "1.3",
+   "unit_title": "Uncertainty basics",
+   "type": "multistep",
+   "difficulty": 4,
+   "stem": "A student measures time for 20 oscillations as $(25.0 \\pm 0.4)\\,s$.",
+   "steps": [
+    {
+     "prompt": "What is the period $T$ in seconds?",
+     "type": "numeric",
+     "answer": 1.25,
+     "tolerance": 0.005,
+     "units": [
+      "s"
+     ],
+     "require_unit": false
+    },
+    {
+     "prompt": "What is the absolute uncertainty in $T$ in seconds?",
+     "type": "numeric",
+     "answer": 0.02,
+     "tolerance": 0.0005,
+     "require_unit": false
+    },
+    {
+     "prompt": "What is the percentage uncertainty in $T^2$?",
+     "type": "numeric",
+     "answer": 3.2,
+     "tolerance": 0.05,
+     "require_unit": false
+    }
+   ],
+   "hint": "Divide both value and uncertainty by 20.",
+   "solution": "$T = 25.0/20 = 1.25\\,s$, $\\Delta T = 0.4/20 = 0.02\\,s$. % in $T$ = 1.6%, so % in $T^2$ = 3.2%.",
+   "explanation": "Timing many oscillations reduces the uncertainty in one period.",
+   "components": [
+    2
+   ],
+   "xp": 25
+  },
+  {
+   "id": "s-phy-1.4-01",
+   "subject": "9702",
+   "topic": "1.4",
+   "unit_title": "Vectors",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "Two forces of $3.0\\,N$ and $4.0\\,N$ act at right angles. What is the size of the resultant force?",
+   "answer": 5,
+   "tolerance": 0.05,
+   "units": [
+    "N"
+   ],
+   "hint": "Draw a right-angled triangle.",
+   "solution": "$\\sqrt{3^2+4^2} = 5.0\\,N$.",
+   "explanation": "Perpendicular vectors combine by Pythagoras.",
+   "components": [
+    1,
+    2
+   ],
+   "svg": "<svg viewBox=\"0 0 160 110\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"currentColor\"/></marker></defs><g stroke=\"currentColor\" stroke-width=\"2.5\" fill=\"none\"><line x1=\"20\" y1=\"90\" x2=\"110\" y2=\"90\" marker-end=\"url(#a)\"/><line x1=\"20\" y1=\"90\" x2=\"20\" y2=\"20\" marker-end=\"url(#a)\"/></g><text x=\"60\" y=\"106\" font-size=\"12\" fill=\"currentColor\">4.0 N</text><text x=\"26\" y=\"45\" font-size=\"12\" fill=\"currentColor\">3.0 N</text></svg>",
+   "xp": 15
+  },
+  {
+   "id": "s-phy-1.4-02",
+   "subject": "9702",
+   "topic": "1.4",
+   "unit_title": "Vectors",
+   "type": "multi",
+   "difficulty": 2,
+   "stem": "Select **all** the vector quantities.",
+   "choices": [
+    "Displacement",
+    "Speed",
+    "Momentum",
+    "Kinetic energy",
+    "Weight"
+   ],
+   "answer": [
+    0,
+    2,
+    4
+   ],
+   "hint": "Does it need a direction to be fully described?",
+   "solution": "Displacement, momentum and weight have direction. Speed and kinetic energy do not.",
+   "explanation": "Weight is a force, so it is a vector.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-2.1-01",
+   "subject": "9702",
+   "topic": "2.1",
+   "unit_title": "Equations of motion",
+   "type": "numeric",
+   "difficulty": 1,
+   "stem": "A car accelerates uniformly from rest at $2.0\\,m\\,s^{-2}$ for $5.0\\,s$. What is its final speed?",
+   "answer": 10,
+   "tolerance": 0.05,
+   "units": [
+    "m/s",
+    "m s-1",
+    "ms-1",
+    "m s^-1"
+   ],
+   "hint": "$v = u + at$",
+   "solution": "$v = 0 + 2.0 \\times 5.0 = 10\\,m\\,s^{-1}$.",
+   "explanation": "\"From rest\" means $u = 0$.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-phy-2.1-02",
+   "subject": "9702",
+   "topic": "2.1",
+   "unit_title": "Equations of motion",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "A stone is dropped from rest and falls for $3.0\\,s$. How far does it fall? Take $g = 9.81\\,m\\,s^{-2}$ and ignore air resistance.",
+   "answer": 44.1,
+   "tolerance": 0.2,
+   "units": [
+    "m"
+   ],
+   "hint": "$s = ut + \\tfrac12 a t^2$",
+   "solution": "$s = \\tfrac12 \\times 9.81 \\times 3.0^2 = 44.1\\,m$.",
+   "explanation": "Square the time before multiplying.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-2.1-03",
+   "subject": "9702",
+   "topic": "2.1",
+   "unit_title": "Equations of motion",
+   "type": "numeric",
+   "difficulty": 3,
+   "stem": "A ball is thrown vertically upwards at $15\\,m\\,s^{-1}$. What maximum height does it reach? ($g = 9.81\\,m\\,s^{-2}$)",
+   "answer": 11.47,
+   "tolerance": 0.06,
+   "units": [
+    "m"
+   ],
+   "hint": "At the top, $v = 0$. Use $v^2 = u^2 + 2as$.",
+   "solution": "$0 = 15^2 - 2(9.81)s \\Rightarrow s = 225/19.62 = 11.5\\,m$.",
+   "explanation": "Take up as positive, so $a = -9.81$.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-phy-2.1-04",
+   "subject": "9702",
+   "topic": "2.1",
+   "unit_title": "Equations of motion",
+   "type": "order",
+   "difficulty": 2,
+   "stem": "Put the steps for finding displacement from a velocity–time graph in order.",
+   "items": [
+    "Identify the time interval",
+    "Find the area between the line and the time axis",
+    "Count area below the axis as negative",
+    "Add the areas to get the displacement"
+   ],
+   "hint": "Area under a v–t graph is displacement.",
+   "solution": "Pick the interval, find the area, treat area below the axis as negative, then add.",
+   "explanation": "The gradient of a v–t graph gives acceleration; the area gives displacement.",
+   "components": [
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-3.1-01",
+   "subject": "9702",
+   "topic": "3.1",
+   "unit_title": "Newton's laws",
+   "type": "mcq",
+   "difficulty": 1,
+   "stem": "A book rests on a table. By Newton's third law, the pair to the Earth's pull on the book is:",
+   "choices": [
+    "The table pushing up on the book",
+    "The book pulling up on the Earth",
+    "The book pushing down on the table",
+    "Air pressure on the book"
+   ],
+   "answer": 1,
+   "hint": "Third-law pairs act on different bodies and are the same type of force.",
+   "solution": "The gravitational pull of the Earth on the book pairs with the gravitational pull of the book on the Earth.",
+   "explanation": "The normal force balances weight, but it is not its third-law pair.",
+   "components": [
+    1
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-phy-3.1-02",
+   "subject": "9702",
+   "topic": "3.1",
+   "unit_title": "Newton's laws",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "A resultant force of $12\\,N$ acts on a $3.0\\,kg$ trolley. What is its acceleration?",
+   "answer": 4,
+   "tolerance": 0.02,
+   "units": [
+    "m/s2",
+    "m s-2",
+    "ms-2",
+    "m/s^2",
+    "m s^-2"
+   ],
+   "hint": "$F = ma$",
+   "solution": "$a = 12/3.0 = 4.0\\,m\\,s^{-2}$.",
+   "explanation": "Only the resultant force causes acceleration.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-phy-3.1-03",
+   "subject": "9702",
+   "topic": "3.1",
+   "unit_title": "Newton's laws",
+   "type": "match",
+   "difficulty": 2,
+   "stem": "Match each quantity to its SI unit.",
+   "pairs": [
+    [
+     "Momentum",
+     "$kg\\,m\\,s^{-1}$"
+    ],
+    [
+     "Impulse",
+     "$N\\,s$"
+    ],
+    [
+     "Force",
+     "$N$"
+    ],
+    [
+     "Acceleration",
+     "$m\\,s^{-2}$"
+    ]
+   ],
+   "hint": "Impulse equals change in momentum.",
+   "solution": "Momentum: kg m s⁻¹, impulse: N s (same dimensions as momentum), force: N, acceleration: m s⁻².",
+   "explanation": "$N\\,s$ and $kg\\,m\\,s^{-1}$ are equivalent.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-chem-1-01",
+   "subject": "9701",
+   "topic": "1.1",
+   "unit_title": "Particles in the atom",
+   "type": "mcq",
+   "difficulty": 1,
+   "stem": "An atom of $^{37}_{17}Cl$ contains how many neutrons?",
+   "choices": [
+    "17",
+    "20",
+    "37",
+    "54"
+   ],
+   "answer": 1,
+   "hint": "Neutrons = nucleon number − proton number.",
+   "solution": "$37 - 17 = 20$ neutrons.",
+   "explanation": "The top number is the nucleon (mass) number.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-chem-1-02",
+   "subject": "9701",
+   "topic": "1.1",
+   "unit_title": "Particles in the atom",
+   "type": "mcq",
+   "difficulty": 2,
+   "stem": "A beam of protons, neutrons and electrons passes between charged plates. Which particle is deflected the **most**?",
+   "choices": [
+    "Proton",
+    "Neutron",
+    "Electron",
+    "All are deflected equally"
+   ],
+   "answer": 2,
+   "hint": "Deflection depends on charge ÷ mass.",
+   "solution": "The electron has the same size of charge as a proton but about 1/1840 of the mass, so it is deflected most.",
+   "explanation": "Neutrons have no charge and are not deflected.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-chem-1-03",
+   "subject": "9701",
+   "topic": "1.1",
+   "unit_title": "Particles in the atom",
+   "type": "text",
+   "difficulty": 2,
+   "stem": "Write the full electronic configuration of $Fe^{3+}$ (e.g. `1s2 2s2 ...`).",
+   "answer": "1s2 2s2 2p6 3s2 3p6 3d5",
+   "accept": [
+    "1s22s22p63s23p63d5",
+    "[Ar]3d5",
+    "Ar3d5"
+   ],
+   "hint": "Remove 4s electrons before 3d electrons.",
+   "solution": "Fe is $[Ar]3d^6 4s^2$. Removing three electrons (two 4s, one 3d) gives $[Ar]3d^5$.",
+   "explanation": "Transition metals lose 4s electrons first when forming ions.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-chem-2-01",
+   "subject": "9701",
+   "topic": "2.4",
+   "unit_title": "The mole",
+   "type": "numeric",
+   "difficulty": 1,
+   "stem": "How many moles are in $8.0\\,g$ of methane, $CH_4$? ($M_r = 16.0$)",
+   "answer": 0.5,
+   "tolerance": 0.005,
+   "units": [
+    "mol"
+   ],
+   "require_unit": false,
+   "hint": "$n = m / M$",
+   "solution": "$8.0 / 16.0 = 0.50\\,mol$.",
+   "explanation": "Moles = mass ÷ molar mass.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-chem-2-02",
+   "subject": "9701",
+   "topic": "2.4",
+   "unit_title": "The mole",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "What volume does $0.25\\,mol$ of a gas occupy at room conditions? (molar volume $= 24.0\\,dm^3$) Answer in $dm^3$.",
+   "answer": 6,
+   "tolerance": 0.02,
+   "units": [
+    "dm3",
+    "dm^3",
+    "l",
+    "L"
+   ],
+   "require_unit": false,
+   "hint": "$V = n \\times 24.0$",
+   "solution": "$0.25 \\times 24.0 = 6.0\\,dm^3$.",
+   "explanation": "Only for gases at room temperature and pressure.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-chem-2-03",
+   "subject": "9701",
+   "topic": "2.4",
+   "unit_title": "The mole",
+   "type": "multistep",
+   "difficulty": 3,
+   "stem": "$25.0\\,cm^3$ of $0.100\\,mol\\,dm^{-3}$ NaOH exactly neutralises $20.0\\,cm^3$ of HCl.",
+   "steps": [
+    {
+     "prompt": "Moles of NaOH used?",
+     "type": "numeric",
+     "answer": 0.0025,
+     "tolerance": 2e-05,
+     "require_unit": false
+    },
+    {
+     "prompt": "Moles of HCl that reacted?",
+     "type": "numeric",
+     "answer": 0.0025,
+     "tolerance": 2e-05,
+     "require_unit": false
+    },
+    {
+     "prompt": "Concentration of HCl in $mol\\,dm^{-3}$?",
+     "type": "numeric",
+     "answer": 0.125,
+     "tolerance": 0.001,
+     "require_unit": false
+    }
+   ],
+   "hint": "Convert cm³ to dm³ by dividing by 1000. The ratio is 1 : 1.",
+   "solution": "$n = 0.100 \\times 0.0250 = 0.00250$. HCl : NaOH = 1:1, so 0.00250 mol. $c = 0.00250/0.0200 = 0.125\\,mol\\,dm^{-3}$.",
+   "explanation": "Titration calculations follow moles → ratio → concentration.",
+   "components": [
+    2
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-chem-3-01",
+   "subject": "9701",
+   "topic": "3.5",
+   "unit_title": "Shapes of molecules",
+   "type": "mcq",
+   "difficulty": 2,
+   "stem": "What is the shape of an ammonia molecule, $NH_3$?",
+   "choices": [
+    "Trigonal planar",
+    "Trigonal pyramidal",
+    "Tetrahedral",
+    "Bent"
+   ],
+   "answer": 1,
+   "hint": "Count bonding pairs and lone pairs around N.",
+   "solution": "N has 3 bonding pairs and 1 lone pair, so the shape is trigonal pyramidal (about 107°).",
+   "explanation": "Lone pairs repel more than bonding pairs, closing the angle from 109.5°.",
+   "components": [
+    1,
+    2
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-chem-3-02",
+   "subject": "9701",
+   "topic": "3.5",
+   "unit_title": "Shapes of molecules",
+   "type": "match",
+   "difficulty": 3,
+   "stem": "Match each molecule to its bond angle.",
+   "pairs": [
+    [
+     "$CH_4$",
+     "109.5°"
+    ],
+    [
+     "$H_2O$",
+     "104.5°"
+    ],
+    [
+     "$BF_3$",
+     "120°"
+    ],
+    [
+     "$CO_2$",
+     "180°"
+    ]
+   ],
+   "hint": "Use electron pairs around the central atom.",
+   "solution": "CH₄ tetrahedral 109.5°, H₂O bent 104.5°, BF₃ trigonal planar 120°, CO₂ linear 180°.",
+   "explanation": "Each lone pair reduces the angle by about 2.5°.",
+   "components": [
+    1
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-chem-5-01",
+   "subject": "9701",
+   "topic": "5.1",
+   "unit_title": "Enthalpy change",
+   "type": "truefalse",
+   "difficulty": 1,
+   "stem": "An exothermic reaction has a negative $\\Delta H$.",
+   "choices": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "hint": "Exothermic reactions release energy to the surroundings.",
+   "solution": "True: energy is lost from the system, so $\\Delta H < 0$.",
+   "explanation": "Endothermic reactions have positive $\\Delta H$.",
+   "components": [
+    1
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-chem-5-02",
+   "subject": "9701",
+   "topic": "5.1",
+   "unit_title": "Enthalpy change",
+   "type": "numeric",
+   "difficulty": 3,
+   "stem": "Burning a fuel raises the temperature of $200\\,g$ of water by $15.0\\,K$. How much energy did the water gain, in kJ? ($c = 4.18\\,J\\,g^{-1}K^{-1}$)",
+   "answer": 12.54,
+   "tolerance": 0.06,
+   "units": [
+    "kJ"
+   ],
+   "require_unit": false,
+   "hint": "$q = mc\\Delta T$, then divide by 1000.",
+   "solution": "$q = 200 \\times 4.18 \\times 15.0 = 12\\,540\\,J = 12.5\\,kJ$.",
+   "explanation": "Use the mass of the water, not the fuel.",
+   "components": [
+    2
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-mat-P1.1-01",
+   "subject": "9709",
+   "topic": "P1.1",
+   "unit_title": "Completing the square",
+   "type": "expression",
+   "difficulty": 1,
+   "stem": "Expand $(x+3)^2$.",
+   "answer": "x^2+6x+9",
+   "hint": "$(a+b)^2 = a^2 + 2ab + b^2$",
+   "solution": "$(x+3)^2 = x^2 + 6x + 9$.",
+   "explanation": "Don't forget the middle term $2ab$.",
+   "components": [
+    1
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-mat-P1.1-02",
+   "subject": "9709",
+   "topic": "P1.1",
+   "unit_title": "Completing the square",
+   "type": "expression",
+   "difficulty": 2,
+   "stem": "Write $x^2 - 8x + 3$ in the form $(x-a)^2 + b$. Type the whole expression.",
+   "answer": "(x-4)^2-13",
+   "hint": "Halve the coefficient of $x$.",
+   "solution": "$x^2 - 8x + 3 = (x-4)^2 - 16 + 3 = (x-4)^2 - 13$.",
+   "explanation": "The minimum point is then $(4, -13)$.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-mat-P1.1-03",
+   "subject": "9709",
+   "topic": "P1.1",
+   "unit_title": "Completing the square",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "Find the discriminant of $2x^2 + 3x - 5$.",
+   "answer": 49,
+   "tolerance": 0,
+   "hint": "$b^2 - 4ac$",
+   "solution": "$3^2 - 4(2)(-5) = 9 + 40 = 49$.",
+   "explanation": "A positive discriminant means two distinct real roots.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-mat-P1.1-04",
+   "subject": "9709",
+   "topic": "P1.1",
+   "unit_title": "Completing the square",
+   "type": "mcq",
+   "difficulty": 3,
+   "stem": "For what values of $k$ does $x^2 + kx + 9 = 0$ have **no** real roots?",
+   "choices": [
+    "$k < -6$ or $k > 6$",
+    "$-6 < k < 6$",
+    "$k = \\pm 6$",
+    "$k > 0$"
+   ],
+   "answer": 1,
+   "hint": "No real roots means $b^2 - 4ac < 0$.",
+   "solution": "$k^2 - 36 < 0 \\Rightarrow -6 < k < 6$.",
+   "explanation": "Solve the quadratic inequality by sketching $y = k^2 - 36$.",
+   "components": [
+    1
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-mat-P1.7-01",
+   "subject": "9709",
+   "topic": "P1.7",
+   "unit_title": "Differentiating powers",
+   "type": "expression",
+   "difficulty": 1,
+   "stem": "Differentiate $y = 4x^3$. Type $\\dfrac{dy}{dx}$.",
+   "answer": "12x^2",
+   "hint": "Multiply by the power, then reduce the power by one.",
+   "solution": "$\\dfrac{dy}{dx} = 12x^2$.",
+   "explanation": "$\\dfrac{d}{dx}(ax^n) = anx^{n-1}$.",
+   "components": [
+    1
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-mat-P1.7-02",
+   "subject": "9709",
+   "topic": "P1.7",
+   "unit_title": "Differentiating powers",
+   "type": "expression",
+   "difficulty": 2,
+   "stem": "Differentiate $y = 3\\sqrt{x} + \\dfrac{2}{x}$.",
+   "answer": "1.5x^(-0.5)-2x^(-2)",
+   "hint": "Rewrite as $3x^{1/2} + 2x^{-1}$ first.",
+   "solution": "$\\dfrac{dy}{dx} = \\tfrac32 x^{-1/2} - 2x^{-2}$.",
+   "explanation": "Write roots and fractions as powers before differentiating.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-mat-P1.7-03",
+   "subject": "9709",
+   "topic": "P1.7",
+   "unit_title": "Differentiating powers",
+   "type": "numeric",
+   "difficulty": 3,
+   "stem": "Find the gradient of $y = x^3 - 2x^2 + 5$ at $x = 2$.",
+   "answer": 4,
+   "tolerance": 0,
+   "hint": "Differentiate, then substitute $x = 2$.",
+   "solution": "$\\dfrac{dy}{dx} = 3x^2 - 4x = 12 - 8 = 4$.",
+   "explanation": "The gradient of the curve equals the gradient of the tangent.",
+   "components": [
+    1
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-mat-P1.8-01",
+   "subject": "9709",
+   "topic": "P1.8",
+   "unit_title": "Integrating powers",
+   "type": "expression",
+   "difficulty": 1,
+   "stem": "Find $\\int 6x^2\\,dx$ (leave out $+c$).",
+   "answer": "2x^3",
+   "hint": "Add one to the power, then divide by the new power.",
+   "solution": "$\\int 6x^2\\,dx = 2x^3 + c$.",
+   "explanation": "Always add $+c$ in the exam for indefinite integrals.",
+   "components": [
+    1
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-mat-P1.8-02",
+   "subject": "9709",
+   "topic": "P1.8",
+   "unit_title": "Integrating powers",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "Evaluate $\\displaystyle\\int_1^3 (2x+1)\\,dx$.",
+   "answer": 10,
+   "tolerance": 0,
+   "hint": "$[x^2 + x]_1^3$",
+   "solution": "$(9+3) - (1+1) = 10$.",
+   "explanation": "Upper limit minus lower limit.",
+   "components": [
+    1
+   ],
+   "xp": 15
+  },
+  {
+   "id": "s-mat-S1.2-01",
+   "subject": "9709",
+   "topic": "S1.2",
+   "unit_title": "Arrangements",
+   "type": "numeric",
+   "difficulty": 1,
+   "stem": "How many different arrangements are there of the letters in the word **PILOT**?",
+   "answer": 120,
+   "tolerance": 0,
+   "hint": "All five letters are different.",
+   "solution": "$5! = 120$.",
+   "explanation": "$n$ distinct objects can be arranged in $n!$ ways.",
+   "components": [
+    5
+   ],
+   "xp": 10
+  },
+  {
+   "id": "s-mat-S1.2-02",
+   "subject": "9709",
+   "topic": "S1.2",
+   "unit_title": "Arrangements",
+   "type": "numeric",
+   "difficulty": 3,
+   "stem": "How many arrangements of **LETTER** are there?",
+   "answer": 180,
+   "tolerance": 0,
+   "hint": "Divide by the factorials of repeated letters.",
+   "solution": "$\\dfrac{6!}{2!\\,2!} = 180$ (two E's and two T's).",
+   "explanation": "Repeated letters create identical arrangements you must remove.",
+   "components": [
+    5
+   ],
+   "xp": 20
+  },
+  {
+   "id": "s-mat-M1.2-01",
+   "subject": "9709",
+   "topic": "M1.2",
+   "unit_title": "Constant acceleration",
+   "type": "numeric",
+   "difficulty": 2,
+   "stem": "A particle starts with speed $4\\,m\\,s^{-1}$ and accelerates at $3\\,m\\,s^{-2}$ for $6\\,s$. Find the distance travelled.",
+   "answer": 78,
+   "tolerance": 0.01,
+   "units": [
+    "m"
+   ],
+   "hint": "$s = ut + \\tfrac12 at^2$",
+   "solution": "$s = 4(6) + \\tfrac12(3)(36) = 24 + 54 = 78\\,m$.",
+   "explanation": "Write down $s, u, v, a, t$ first and pick the equation without the unknown you don't need.",
+   "components": [
+    4
+   ],
+   "xp": 15
+  }
+ ]
+}

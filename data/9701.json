@@ -1,0 +1,1105 @@
+{
+ "subject": {
+  "code": "9701",
+  "name": "Chemistry",
+  "syllabus_years": "2025-2027",
+  "syllabus_url": "https://www.cambridgeinternational.org/Images/664563-2025-2027-syllabus.pdf"
+ },
+ "components": [
+  {
+   "component": 1,
+   "name": "Multiple Choice",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 40,
+   "question_format": "mcq",
+   "weighting": "31% of AS Level; 15.5% of A Level",
+   "structure": {
+    "questions": 40,
+    "marks_each": 1,
+    "options_per_question": 4,
+    "notes": "Forty four-option multiple-choice questions testing AO1 and AO2, based on AS Level content (topics 1-22)."
+   }
+  },
+  {
+   "component": 2,
+   "name": "AS Level Structured Questions",
+   "level": "AS",
+   "duration_min": 75,
+   "total_marks": 60,
+   "question_format": "structured",
+   "weighting": "46% of AS Level; 23% of A Level",
+   "structure": {
+    "questions": "typically 4-5 multi-part questions",
+    "marks_each": "variable",
+    "notes": "Structured questions testing AO1 and AO2 on AS Level content; answers written in the question paper. Question count is typical of past papers, not fixed by the syllabus."
+   }
+  },
+  {
+   "component": 3,
+   "name": "Advanced Practical Skills",
+   "level": "AS",
+   "duration_min": 120,
+   "total_marks": 40,
+   "question_format": "practical",
+   "weighting": "23% of AS Level; 11.5% of A Level",
+   "structure": {
+    "questions": "2 or 3",
+    "marks_each": "variable",
+    "skill_minimum_marks": {
+     "manipulation_measurement_observation": 12,
+     "presentation_of_data_and_observations": 6,
+     "analysis_conclusions_evaluation": 10,
+     "flexible": 12
+    },
+    "notes": "Laboratory test of AO3. One question is an observational (qualitative analysis) problem on unknown substances using supplied qualitative analysis notes; the other(s) are quantitative, e.g. a titration or measuring time, temperature, mass or gas volume, with tables and graphs. Two variants per series (31/32/33/34/35 etc.)."
+   }
+  },
+  {
+   "component": 4,
+   "name": "A Level Structured Questions",
+   "level": "A",
+   "duration_min": 120,
+   "total_marks": 100,
+   "question_format": "structured",
+   "weighting": "38.5% of A Level",
+   "structure": {
+    "questions": "typically 8-10 multi-part questions",
+    "marks_each": "variable",
+    "notes": "Structured questions testing AO1 and AO2 on A Level content (topics 23-37); knowledge of AS content is assumed. Question count is typical of past papers, not fixed by the syllabus."
+   }
+  },
+  {
+   "component": 5,
+   "name": "Planning, Analysis and Evaluation",
+   "level": "A",
+   "duration_min": 75,
+   "total_marks": 30,
+   "question_format": "planning_analysis",
+   "weighting": "11.5% of A Level",
+   "structure": {
+    "questions": "typically 2",
+    "marks_each": "variable",
+    "notes": "Written structured questions testing AO3: planning an investigation, analysing given data (tables/graphs, calculations) and evaluating conclusions. Context may be outside the syllabus content. Question count is typical of past papers, not fixed by the syllabus."
+   }
+  }
+ ],
+ "topics": [
+  {
+   "code": "1",
+   "title": "Atomic structure",
+   "level": "AS",
+   "parent": null,
+   "sort": 1,
+   "description": "Structure of atoms, isotopes, electron configuration and ionisation energies."
+  },
+  {
+   "code": "1.1",
+   "title": "Particles in the atom and atomic radius",
+   "level": "AS",
+   "parent": "1",
+   "sort": 1,
+   "description": "Protons, neutrons and electrons, their behaviour in fields, and trends in atomic and ionic radius."
+  },
+  {
+   "code": "1.2",
+   "title": "Isotopes",
+   "level": "AS",
+   "parent": "1",
+   "sort": 2,
+   "description": "Isotopes of an element and why they share chemical properties."
+  },
+  {
+   "code": "1.3",
+   "title": "Electrons, energy levels and atomic orbitals",
+   "level": "AS",
+   "parent": "1",
+   "sort": 3,
+   "description": "Shells, subshells, s/p/d orbital shapes and writing electronic configurations."
+  },
+  {
+   "code": "1.4",
+   "title": "Ionisation energy",
+   "level": "AS",
+   "parent": "1",
+   "sort": 4,
+   "description": "Defining successive ionisation energies and explaining trends across periods and down groups."
+  },
+  {
+   "code": "2",
+   "title": "Atoms, molecules and stoichiometry",
+   "level": "AS",
+   "parent": null,
+   "sort": 2,
+   "description": "Relative masses, the mole and quantitative chemical calculations."
+  },
+  {
+   "code": "2.1",
+   "title": "Relative masses of atoms and molecules",
+   "level": "AS",
+   "parent": "2",
+   "sort": 1,
+   "description": "Relative atomic, isotopic, molecular and formula masses on the carbon-12 scale."
+  },
+  {
+   "code": "2.2",
+   "title": "The mole and the Avogadro constant",
+   "level": "AS",
+   "parent": "2",
+   "sort": 2,
+   "description": "Using the mole and Avogadro constant to count particles."
+  },
+  {
+   "code": "2.3",
+   "title": "Formulas",
+   "level": "AS",
+   "parent": "2",
+   "sort": 3,
+   "description": "Empirical and molecular formulas, ionic formulas and balanced equations."
+  },
+  {
+   "code": "2.4",
+   "title": "Reacting masses and volumes (of solutions and gases)",
+   "level": "AS",
+   "parent": "2",
+   "sort": 4,
+   "description": "Stoichiometric calculations with masses, gas volumes, concentrations and yields."
+  },
+  {
+   "code": "3",
+   "title": "Chemical bonding",
+   "level": "AS",
+   "parent": null,
+   "sort": 3,
+   "description": "Types of bonding, molecular shapes and intermolecular forces."
+  },
+  {
+   "code": "3.1",
+   "title": "Electronegativity and bonding",
+   "level": "AS",
+   "parent": "3",
+   "sort": 1,
+   "description": "Electronegativity trends and how differences predict bond type."
+  },
+  {
+   "code": "3.2",
+   "title": "Ionic bonding",
+   "level": "AS",
+   "parent": "3",
+   "sort": 2,
+   "description": "Electrostatic attraction between oppositely charged ions."
+  },
+  {
+   "code": "3.3",
+   "title": "Metallic bonding",
+   "level": "AS",
+   "parent": "3",
+   "sort": 3,
+   "description": "Attraction between metal cations and delocalised electrons."
+  },
+  {
+   "code": "3.4",
+   "title": "Covalent bonding and coordinate (dative covalent) bonding",
+   "level": "AS",
+   "parent": "3",
+   "sort": 4,
+   "description": "Shared electron pairs, dative bonds, bond energy and bond length."
+  },
+  {
+   "code": "3.5",
+   "title": "Shapes of molecules",
+   "level": "AS",
+   "parent": "3",
+   "sort": 5,
+   "description": "VSEPR theory to predict molecular shapes and bond angles."
+  },
+  {
+   "code": "3.6",
+   "title": "Intermolecular forces, electronegativity and bond properties",
+   "level": "AS",
+   "parent": "3",
+   "sort": 6,
+   "description": "Hydrogen bonding, van der Waals forces and their effect on properties."
+  },
+  {
+   "code": "3.7",
+   "title": "Dot-and-cross diagrams",
+   "level": "AS",
+   "parent": "3",
+   "sort": 7,
+   "description": "Drawing dot-and-cross diagrams for ionic and covalent species."
+  },
+  {
+   "code": "4",
+   "title": "States of matter",
+   "level": "AS",
+   "parent": null,
+   "sort": 4,
+   "description": "Gas behaviour and how bonding and structure determine physical properties."
+  },
+  {
+   "code": "4.1",
+   "title": "The gaseous state: ideal and real gases and pV = nRT",
+   "level": "AS",
+   "parent": "4",
+   "sort": 1,
+   "description": "Kinetic theory assumptions, ideal gas equation and deviations of real gases."
+  },
+  {
+   "code": "4.2",
+   "title": "Bonding and structure",
+   "level": "AS",
+   "parent": "4",
+   "sort": 2,
+   "description": "Giant and simple lattices and how structure explains physical properties."
+  },
+  {
+   "code": "5",
+   "title": "Chemical energetics",
+   "level": "AS",
+   "parent": null,
+   "sort": 5,
+   "description": "Enthalpy changes and Hess's law calculations."
+  },
+  {
+   "code": "5.1",
+   "title": "Enthalpy change, ΔH",
+   "level": "AS",
+   "parent": "5",
+   "sort": 1,
+   "description": "Exothermic/endothermic changes, standard enthalpy terms and calorimetry."
+  },
+  {
+   "code": "5.2",
+   "title": "Hess's law",
+   "level": "AS",
+   "parent": "5",
+   "sort": 2,
+   "description": "Energy cycles and bond energies to calculate enthalpy changes."
+  },
+  {
+   "code": "6",
+   "title": "Electrochemistry",
+   "level": "AS",
+   "parent": null,
+   "sort": 6,
+   "description": "Redox reactions and oxidation numbers."
+  },
+  {
+   "code": "6.1",
+   "title": "Redox processes: electron transfer and changes in oxidation number (oxidation state)",
+   "level": "AS",
+   "parent": "6",
+   "sort": 1,
+   "description": "Assigning oxidation numbers and balancing redox equations."
+  },
+  {
+   "code": "7",
+   "title": "Equilibria",
+   "level": "AS",
+   "parent": null,
+   "sort": 7,
+   "description": "Reversible reactions, equilibrium constants and acid-base theory."
+  },
+  {
+   "code": "7.1",
+   "title": "Chemical equilibria: reversible reactions, dynamic equilibrium",
+   "level": "AS",
+   "parent": "7",
+   "sort": 1,
+   "description": "Le Chatelier's principle, Kc and Kp and industrial conditions."
+  },
+  {
+   "code": "7.2",
+   "title": "Brønsted–Lowry theory of acids and bases",
+   "level": "AS",
+   "parent": "7",
+   "sort": 2,
+   "description": "Proton donors and acceptors, strong vs weak acids and bases, pH basics."
+  },
+  {
+   "code": "8",
+   "title": "Reaction kinetics",
+   "level": "AS",
+   "parent": null,
+   "sort": 8,
+   "description": "Rates of reaction, collision theory and catalysis."
+  },
+  {
+   "code": "8.1",
+   "title": "Rate of reaction",
+   "level": "AS",
+   "parent": "8",
+   "sort": 1,
+   "description": "Measuring rates and the effect of concentration and pressure via collision theory."
+  },
+  {
+   "code": "8.2",
+   "title": "Effect of temperature on reaction rates and the concept of activation energy",
+   "level": "AS",
+   "parent": "8",
+   "sort": 2,
+   "description": "Boltzmann distribution and activation energy."
+  },
+  {
+   "code": "8.3",
+   "title": "Homogeneous and heterogeneous catalysts",
+   "level": "AS",
+   "parent": "8",
+   "sort": 3,
+   "description": "How catalysts lower activation energy, shown on Boltzmann and energy profiles."
+  },
+  {
+   "code": "9",
+   "title": "The Periodic Table: chemical periodicity",
+   "level": "AS",
+   "parent": null,
+   "sort": 9,
+   "description": "Periodic trends in physical and chemical properties."
+  },
+  {
+   "code": "9.1",
+   "title": "Periodicity of physical properties of the elements in Period 3",
+   "level": "AS",
+   "parent": "9",
+   "sort": 1,
+   "description": "Trends in radius, melting point and conductivity across Period 3."
+  },
+  {
+   "code": "9.2",
+   "title": "Periodicity of chemical properties of the elements in Period 3",
+   "level": "AS",
+   "parent": "9",
+   "sort": 2,
+   "description": "Reactions of Period 3 elements and their oxides and chlorides with oxygen, chlorine and water."
+  },
+  {
+   "code": "9.3",
+   "title": "Chemical periodicity of other elements",
+   "level": "AS",
+   "parent": "9",
+   "sort": 3,
+   "description": "Predicting properties of unfamiliar elements from periodic position."
+  },
+  {
+   "code": "10",
+   "title": "Group 2",
+   "level": "AS",
+   "parent": null,
+   "sort": 10,
+   "description": "Properties and reactions of Group 2 elements and compounds."
+  },
+  {
+   "code": "10.1",
+   "title": "Similarities and trends in the properties of the Group 2 metals, magnesium to barium, and their compounds",
+   "level": "AS",
+   "parent": "10",
+   "sort": 1,
+   "description": "Reactions with oxygen, water and acids, thermal decomposition and uses."
+  },
+  {
+   "code": "11",
+   "title": "Group 17",
+   "level": "AS",
+   "parent": null,
+   "sort": 11,
+   "description": "Halogens, hydrogen halides and halide ions."
+  },
+  {
+   "code": "11.1",
+   "title": "Physical properties of the Group 17 elements",
+   "level": "AS",
+   "parent": "11",
+   "sort": 1,
+   "description": "Colour, volatility and bond strength trends down the group."
+  },
+  {
+   "code": "11.2",
+   "title": "The chemical properties of the halogen elements and the hydrogen halides",
+   "level": "AS",
+   "parent": "11",
+   "sort": 2,
+   "description": "Oxidising power and thermal stability of hydrogen halides."
+  },
+  {
+   "code": "11.3",
+   "title": "Some reactions of the halide ions",
+   "level": "AS",
+   "parent": "11",
+   "sort": 3,
+   "description": "Reactions with silver ions, ammonia and concentrated sulfuric acid."
+  },
+  {
+   "code": "11.4",
+   "title": "The reactions of chlorine",
+   "level": "AS",
+   "parent": "11",
+   "sort": 4,
+   "description": "Disproportionation with alkali and water chlorination."
+  },
+  {
+   "code": "12",
+   "title": "Nitrogen and sulfur",
+   "level": "AS",
+   "parent": null,
+   "sort": 12,
+   "description": "Chemistry of nitrogen, ammonia and sulfur oxides including environmental impact."
+  },
+  {
+   "code": "12.1",
+   "title": "Nitrogen and sulfur",
+   "level": "AS",
+   "parent": "12",
+   "sort": 1,
+   "description": "Unreactivity of N2, ammonium ion, NOx and SO2 pollution and acid rain."
+  },
+  {
+   "code": "13",
+   "title": "An introduction to AS Level organic chemistry",
+   "level": "AS",
+   "parent": null,
+   "sort": 13,
+   "description": "Foundations of organic chemistry: naming, reaction types and isomerism."
+  },
+  {
+   "code": "13.1",
+   "title": "Formulas, functional groups and the naming of organic compounds",
+   "level": "AS",
+   "parent": "13",
+   "sort": 1,
+   "description": "Formula types, homologous series and IUPAC naming."
+  },
+  {
+   "code": "13.2",
+   "title": "Characteristic organic reactions",
+   "level": "AS",
+   "parent": "13",
+   "sort": 2,
+   "description": "Reaction types and mechanisms: nucleophiles, electrophiles and free radicals."
+  },
+  {
+   "code": "13.3",
+   "title": "Shapes of organic molecules; σ and π bonds",
+   "level": "AS",
+   "parent": "13",
+   "sort": 3,
+   "description": "Hybridisation and sigma/pi bonding determining molecular shape."
+  },
+  {
+   "code": "13.4",
+   "title": "Isomerism: structural isomerism and stereoisomerism",
+   "level": "AS",
+   "parent": "13",
+   "sort": 4,
+   "description": "Chain, positional, functional group, geometrical and optical isomers."
+  },
+  {
+   "code": "14",
+   "title": "Hydrocarbons",
+   "level": "AS",
+   "parent": null,
+   "sort": 14,
+   "description": "Alkanes and alkenes: reactions and mechanisms."
+  },
+  {
+   "code": "14.1",
+   "title": "Alkanes",
+   "level": "AS",
+   "parent": "14",
+   "sort": 1,
+   "description": "Combustion, free-radical substitution and cracking."
+  },
+  {
+   "code": "14.2",
+   "title": "Alkenes",
+   "level": "AS",
+   "parent": "14",
+   "sort": 2,
+   "description": "Electrophilic addition, oxidation and tests for unsaturation."
+  },
+  {
+   "code": "15",
+   "title": "Halogen compounds",
+   "level": "AS",
+   "parent": null,
+   "sort": 15,
+   "description": "Halogenoalkanes and their reactions."
+  },
+  {
+   "code": "15.1",
+   "title": "Halogenoalkanes",
+   "level": "AS",
+   "parent": "15",
+   "sort": 1,
+   "description": "Nucleophilic substitution (SN1/SN2) and elimination of halogenoalkanes."
+  },
+  {
+   "code": "16",
+   "title": "Hydroxy compounds",
+   "level": "AS",
+   "parent": null,
+   "sort": 16,
+   "description": "Alcohols and their reactions."
+  },
+  {
+   "code": "16.1",
+   "title": "Alcohols",
+   "level": "AS",
+   "parent": "16",
+   "sort": 1,
+   "description": "Preparation, oxidation, dehydration, esterification and classification of alcohols."
+  },
+  {
+   "code": "17",
+   "title": "Carbonyl compounds",
+   "level": "AS",
+   "parent": null,
+   "sort": 17,
+   "description": "Aldehydes and ketones."
+  },
+  {
+   "code": "17.1",
+   "title": "Aldehydes and ketones",
+   "level": "AS",
+   "parent": "17",
+   "sort": 1,
+   "description": "Preparation, reduction, nucleophilic addition with HCN and distinguishing tests."
+  },
+  {
+   "code": "18",
+   "title": "Carboxylic acids and derivatives",
+   "level": "AS",
+   "parent": null,
+   "sort": 18,
+   "description": "Carboxylic acids and esters."
+  },
+  {
+   "code": "18.1",
+   "title": "Carboxylic acids",
+   "level": "AS",
+   "parent": "18",
+   "sort": 1,
+   "description": "Formation of carboxylic acids and their acid and esterification reactions."
+  },
+  {
+   "code": "18.2",
+   "title": "Esters",
+   "level": "AS",
+   "parent": "18",
+   "sort": 2,
+   "description": "Formation and hydrolysis of esters."
+  },
+  {
+   "code": "19",
+   "title": "Nitrogen compounds",
+   "level": "AS",
+   "parent": null,
+   "sort": 19,
+   "description": "Primary amines, nitriles and hydroxynitriles."
+  },
+  {
+   "code": "19.1",
+   "title": "Primary amines",
+   "level": "AS",
+   "parent": "19",
+   "sort": 1,
+   "description": "Formation of primary amines from halogenoalkanes."
+  },
+  {
+   "code": "19.2",
+   "title": "Nitriles and hydroxynitriles",
+   "level": "AS",
+   "parent": "19",
+   "sort": 2,
+   "description": "Formation, hydrolysis and reduction of nitriles and hydroxynitriles."
+  },
+  {
+   "code": "20",
+   "title": "Polymerisation",
+   "level": "AS",
+   "parent": null,
+   "sort": 20,
+   "description": "Addition polymers."
+  },
+  {
+   "code": "20.1",
+   "title": "Addition polymerisation",
+   "level": "AS",
+   "parent": "20",
+   "sort": 1,
+   "description": "Repeat units, monomers and disposal issues of poly(alkenes)."
+  },
+  {
+   "code": "21",
+   "title": "Organic synthesis",
+   "level": "AS",
+   "parent": null,
+   "sort": 21,
+   "description": "Planning multi-step syntheses with AS functional groups."
+  },
+  {
+   "code": "21.1",
+   "title": "Organic synthesis",
+   "level": "AS",
+   "parent": "21",
+   "sort": 1,
+   "description": "Identifying functional groups and devising reaction routes."
+  },
+  {
+   "code": "22",
+   "title": "Analytical techniques",
+   "level": "AS",
+   "parent": null,
+   "sort": 22,
+   "description": "Infrared spectroscopy and mass spectrometry."
+  },
+  {
+   "code": "22.1",
+   "title": "Infrared spectroscopy",
+   "level": "AS",
+   "parent": "22",
+   "sort": 1,
+   "description": "Identifying functional groups from IR absorption ranges."
+  },
+  {
+   "code": "22.2",
+   "title": "Mass spectrometry",
+   "level": "AS",
+   "parent": "22",
+   "sort": 2,
+   "description": "Molecular ion, fragmentation, M+1 and isotope peaks."
+  },
+  {
+   "code": "23",
+   "title": "Chemical energetics",
+   "level": "A",
+   "parent": null,
+   "sort": 23,
+   "description": "Lattice energy, solution enthalpies, entropy and Gibbs free energy."
+  },
+  {
+   "code": "23.1",
+   "title": "Lattice energy and Born-Haber cycles",
+   "level": "A",
+   "parent": "23",
+   "sort": 1,
+   "description": "Constructing Born-Haber cycles and factors affecting lattice energy."
+  },
+  {
+   "code": "23.2",
+   "title": "Enthalpies of solution and hydration",
+   "level": "A",
+   "parent": "23",
+   "sort": 2,
+   "description": "Energy cycles linking lattice, hydration and solution enthalpies."
+  },
+  {
+   "code": "23.3",
+   "title": "Entropy change, ΔS",
+   "level": "A",
+   "parent": "23",
+   "sort": 3,
+   "description": "Entropy as disorder and calculating entropy changes."
+  },
+  {
+   "code": "23.4",
+   "title": "Gibbs free energy change, ΔG",
+   "level": "A",
+   "parent": "23",
+   "sort": 4,
+   "description": "Using ΔG = ΔH − TΔS to predict feasibility."
+  },
+  {
+   "code": "24",
+   "title": "Electrochemistry",
+   "level": "A",
+   "parent": null,
+   "sort": 24,
+   "description": "Electrolysis, electrode potentials and the Nernst equation."
+  },
+  {
+   "code": "24.1",
+   "title": "Electrolysis",
+   "level": "A",
+   "parent": "24",
+   "sort": 1,
+   "description": "Predicting electrolysis products and Faraday calculations."
+  },
+  {
+   "code": "24.2",
+   "title": "Standard electrode potentials E⦵, standard cell potentials E⦵cell and the Nernst equation",
+   "level": "A",
+   "parent": "24",
+   "sort": 2,
+   "description": "Measuring and using E⦵ values, cell potentials and non-standard conditions."
+  },
+  {
+   "code": "25",
+   "title": "Equilibria",
+   "level": "A",
+   "parent": null,
+   "sort": 25,
+   "description": "Quantitative acid-base equilibria and partition coefficients."
+  },
+  {
+   "code": "25.1",
+   "title": "Acids and bases",
+   "level": "A",
+   "parent": "25",
+   "sort": 1,
+   "description": "Ka, pKa, Kw, pH calculations, buffers, Ksp and indicators."
+  },
+  {
+   "code": "25.2",
+   "title": "Partition coefficients",
+   "level": "A",
+   "parent": "25",
+   "sort": 2,
+   "description": "Distribution of a solute between two immiscible solvents."
+  },
+  {
+   "code": "26",
+   "title": "Reaction kinetics",
+   "level": "A",
+   "parent": null,
+   "sort": 26,
+   "description": "Rate equations, orders and catalysis mechanisms."
+  },
+  {
+   "code": "26.1",
+   "title": "Simple rate equations, orders of reaction and rate constants",
+   "level": "A",
+   "parent": "26",
+   "sort": 1,
+   "description": "Determining orders, rate constants, half-life and mechanisms."
+  },
+  {
+   "code": "26.2",
+   "title": "Homogeneous and heterogeneous catalysts",
+   "level": "A",
+   "parent": "26",
+   "sort": 2,
+   "description": "Modes of action of homogeneous and heterogeneous catalysts with examples."
+  },
+  {
+   "code": "27",
+   "title": "Group 2",
+   "level": "A",
+   "parent": null,
+   "sort": 27,
+   "description": "Trends in Group 2 compound stability and solubility."
+  },
+  {
+   "code": "27.1",
+   "title": "Similarities and trends in the properties of the Group 2 metals, magnesium to barium, and their compounds",
+   "level": "A",
+   "parent": "27",
+   "sort": 1,
+   "description": "Explaining thermal stability and solubility trends using ionic radius and energetics."
+  },
+  {
+   "code": "28",
+   "title": "Chemistry of transition elements",
+   "level": "A",
+   "parent": null,
+   "sort": 28,
+   "description": "Transition metal properties, complexes, colour and stability."
+  },
+  {
+   "code": "28.1",
+   "title": "General physical and chemical properties of the first row of transition elements, titanium to copper",
+   "level": "A",
+   "parent": "28",
+   "sort": 1,
+   "description": "Variable oxidation states, catalysis and complex formation."
+  },
+  {
+   "code": "28.2",
+   "title": "General characteristic chemical properties of the first set of transition elements, titanium to copper",
+   "level": "A",
+   "parent": "28",
+   "sort": 2,
+   "description": "Ligand exchange, redox chemistry and complex ion reactions."
+  },
+  {
+   "code": "28.3",
+   "title": "Colour of complexes",
+   "level": "A",
+   "parent": "28",
+   "sort": 3,
+   "description": "d-orbital splitting and origin of colour in complexes."
+  },
+  {
+   "code": "28.4",
+   "title": "Stereoisomerism in transition element complexes",
+   "level": "A",
+   "parent": "28",
+   "sort": 4,
+   "description": "Geometrical and optical isomerism in complexes."
+  },
+  {
+   "code": "28.5",
+   "title": "Stability constants, Kstab",
+   "level": "A",
+   "parent": "28",
+   "sort": 5,
+   "description": "Expressing and using stability constants for ligand substitution."
+  },
+  {
+   "code": "29",
+   "title": "An introduction to A Level organic chemistry",
+   "level": "A",
+   "parent": null,
+   "sort": 29,
+   "description": "Extended organic foundations: aromatics and optical isomerism."
+  },
+  {
+   "code": "29.1",
+   "title": "Formulas, functional groups and the naming of organic compounds",
+   "level": "A",
+   "parent": "29",
+   "sort": 1,
+   "description": "Naming and formulas for A Level functional groups including arenes."
+  },
+  {
+   "code": "29.2",
+   "title": "Characteristic organic reactions",
+   "level": "A",
+   "parent": "29",
+   "sort": 2,
+   "description": "Additional reaction types and mechanisms at A Level."
+  },
+  {
+   "code": "29.3",
+   "title": "Shapes of aromatic organic molecules; σ and π bonds",
+   "level": "A",
+   "parent": "29",
+   "sort": 3,
+   "description": "Delocalised π system and bonding in benzene."
+  },
+  {
+   "code": "29.4",
+   "title": "Isomerism: optical",
+   "level": "A",
+   "parent": "29",
+   "sort": 4,
+   "description": "Chiral centres, enantiomers and optical activity."
+  },
+  {
+   "code": "30",
+   "title": "Hydrocarbons",
+   "level": "A",
+   "parent": null,
+   "sort": 30,
+   "description": "Arenes and electrophilic substitution."
+  },
+  {
+   "code": "30.1",
+   "title": "Arenes",
+   "level": "A",
+   "parent": "30",
+   "sort": 1,
+   "description": "Reactions of benzene and methylbenzene, including electrophilic substitution."
+  },
+  {
+   "code": "31",
+   "title": "Halogen compounds",
+   "level": "A",
+   "parent": null,
+   "sort": 31,
+   "description": "Comparing reactivity of halogenoalkanes and halogenoarenes."
+  },
+  {
+   "code": "31.1",
+   "title": "Halogen compounds",
+   "level": "A",
+   "parent": "31",
+   "sort": 1,
+   "description": "Relative reactivity of halogenoarenes versus halogenoalkanes."
+  },
+  {
+   "code": "32",
+   "title": "Hydroxy compounds",
+   "level": "A",
+   "parent": null,
+   "sort": 32,
+   "description": "Further alcohol chemistry and phenol."
+  },
+  {
+   "code": "32.1",
+   "title": "Alcohols",
+   "level": "A",
+   "parent": "32",
+   "sort": 1,
+   "description": "Further alcohol reactions and relative acidity."
+  },
+  {
+   "code": "32.2",
+   "title": "Phenol",
+   "level": "A",
+   "parent": "32",
+   "sort": 2,
+   "description": "Preparation, acidity and electrophilic substitution of phenol."
+  },
+  {
+   "code": "33",
+   "title": "Carboxylic acids and derivatives",
+   "level": "A",
+   "parent": null,
+   "sort": 33,
+   "description": "Acidity, esters and acyl chlorides."
+  },
+  {
+   "code": "33.1",
+   "title": "Carboxylic acids",
+   "level": "A",
+   "parent": "33",
+   "sort": 1,
+   "description": "Relative acidity and further reactions of carboxylic acids."
+  },
+  {
+   "code": "33.2",
+   "title": "Esters",
+   "level": "A",
+   "parent": "33",
+   "sort": 2,
+   "description": "Further ester preparation, including from acyl chlorides and phenols."
+  },
+  {
+   "code": "33.3",
+   "title": "Acyl chlorides",
+   "level": "A",
+   "parent": "33",
+   "sort": 3,
+   "description": "Preparation and nucleophilic addition-elimination reactions of acyl chlorides."
+  },
+  {
+   "code": "34",
+   "title": "Nitrogen compounds",
+   "level": "A",
+   "parent": null,
+   "sort": 34,
+   "description": "Amines, azo compounds, amides and amino acids."
+  },
+  {
+   "code": "34.1",
+   "title": "Primary and secondary amines",
+   "level": "A",
+   "parent": "34",
+   "sort": 1,
+   "description": "Formation, basicity and reactions of aliphatic amines."
+  },
+  {
+   "code": "34.2",
+   "title": "Phenylamine and azo compounds",
+   "level": "A",
+   "parent": "34",
+   "sort": 2,
+   "description": "Preparation of phenylamine, diazotisation and azo dyes."
+  },
+  {
+   "code": "34.3",
+   "title": "Amides",
+   "level": "A",
+   "parent": "34",
+   "sort": 3,
+   "description": "Formation, hydrolysis and reduction of amides."
+  },
+  {
+   "code": "34.4",
+   "title": "Amino acids",
+   "level": "A",
+   "parent": "34",
+   "sort": 4,
+   "description": "Zwitterions, isoelectric point, peptides and electrophoresis."
+  },
+  {
+   "code": "35",
+   "title": "Polymerisation",
+   "level": "A",
+   "parent": null,
+   "sort": 35,
+   "description": "Condensation polymers and polymer degradability."
+  },
+  {
+   "code": "35.1",
+   "title": "Condensation polymerisation",
+   "level": "A",
+   "parent": "35",
+   "sort": 1,
+   "description": "Polyesters and polyamides, their repeat units and monomers."
+  },
+  {
+   "code": "35.2",
+   "title": "Predicting the type of polymerisation",
+   "level": "A",
+   "parent": "35",
+   "sort": 2,
+   "description": "Deducing polymer type from monomers or repeat units."
+  },
+  {
+   "code": "35.3",
+   "title": "Degradable polymers",
+   "level": "A",
+   "parent": "35",
+   "sort": 3,
+   "description": "Biodegradability and photodegradability of polymers."
+  },
+  {
+   "code": "36",
+   "title": "Organic synthesis",
+   "level": "A",
+   "parent": null,
+   "sort": 36,
+   "description": "Multi-step synthesis using A Level reactions."
+  },
+  {
+   "code": "36.1",
+   "title": "Organic synthesis",
+   "level": "A",
+   "parent": "36",
+   "sort": 1,
+   "description": "Designing synthetic routes and identifying chiral products."
+  },
+  {
+   "code": "37",
+   "title": "Analytical techniques",
+   "level": "A",
+   "parent": null,
+   "sort": 37,
+   "description": "Chromatography and NMR spectroscopy."
+  },
+  {
+   "code": "37.1",
+   "title": "Thin-layer chromatography",
+   "level": "A",
+   "parent": "37",
+   "sort": 1,
+   "description": "Separation by TLC and interpreting Rf values."
+  },
+  {
+   "code": "37.2",
+   "title": "Gas/liquid chromatography",
+   "level": "A",
+   "parent": "37",
+   "sort": 2,
+   "description": "Separation by GLC and interpreting retention times."
+  },
+  {
+   "code": "37.3",
+   "title": "Carbon-13 NMR spectroscopy",
+   "level": "A",
+   "parent": "37",
+   "sort": 3,
+   "description": "Using 13C NMR to identify carbon environments."
+  },
+  {
+   "code": "37.4",
+   "title": "Proton (¹H) NMR spectroscopy",
+   "level": "A",
+   "parent": "37",
+   "sort": 4,
+   "description": "Chemical shift, splitting patterns, integration and D2O exchange."
+  }
+ ]
+}
