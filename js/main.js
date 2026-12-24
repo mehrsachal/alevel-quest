@@ -176,9 +176,24 @@ function renderSubjectPicker(first) {
   $$('[data-s]', app).forEach(c => (c.onclick = () => { store.set({ subject: c.dataset.s }); go('#/'); }));
 }
 
+// ---------- exam coverage from the past-paper index ----------
+const covLoading = {};
+function cov(subject) {
+  const have = find.coverageCached(subject);
+  if ((!have || Date.now() - have.at > 86400000) && !covLoading[subject]) {
+    covLoading[subject] = find.coverage(subject).then(() => {
+      const h = location.hash || '#/';
+      if (store.get().subject === subject && (h === '#/' || h.startsWith('#/stats') || h === '#/mock')) route();
+    }).catch(e => console.info('coverage not reachable', e)).finally(() => { setTimeout(() => (covLoading[subject] = null), 60000); });
+  }
+  return have;
+}
+const sharePct = x => (x >= 0.1 ? Math.round(x * 100) : Math.round(x * 1000) / 10);
+
 // ---------- learn: the path ----------
 function renderLearn() {
   const s = subj(), tree = data.topicTree(s.code);
+  const C = cov(s.code);
   let firstOpen = null;
   const sections = tree.map(sec => {
     const leaves = sec.children.length ? [...sec.children, ...(data.unitsFor(s.code, sec.code).length ? [{ ...sec, title: sec.title + ' (mixed)' }] : [])] : [sec];
@@ -186,11 +201,14 @@ function renderLearn() {
     const empty = leaves.filter(t => !data.unitsFor(s.code, t.code).length);
     const secItems = data.itemsFor(s.code, sec.code);
     const m = store.mastery(secItems);
+    const sc = find.topicCoverage(C, sec.code);
     let html = `<div class="section-banner" style="background:${s.color}"><div class="lvl">${sec.level === 'A' ? 'A Level' : 'AS Level'} · Topic ${esc(sec.code)}</div><h2>${esc(sec.title)}</h2>
+      ${sc && sc.n ? `<div class="examline">📄 ${sharePct(sc.share)}% of past-paper marks · ${sc.n} question parts since ${C.from}</div>` : ''}
       <div class="row small"><div class="bar grow"><i style="width:${pct(m)}%"></i></div><span>${pct(m)}%</span></div></div>`;
     withItems.forEach(t => {
       const units = data.unitsFor(s.code, t.code);
-      html += `<div class="topic-label">${esc(t.code)} · ${esc(t.title)}</div><div class="path">`;
+      const tc = t.code === sec.code ? null : find.topicCoverage(C, t.code);
+      html += `<div class="topic-label">${esc(t.code)} · ${esc(t.title)}${tc ? `<div class="examtag">${tc.n ? `In ${tc.paperCount} of ${C.paperCount} past papers · ${sharePct(tc.share)}% of marks` : 'Not in the past-paper index'}</div>` : ''}</div><div class="path">`;
       units.forEach((u, i) => {
         const info = store.unitInfo(u.id);
         const prevDone = i === 0 || store.unitInfo(units[i - 1].id).crowns > 0;
@@ -244,6 +262,7 @@ function unitPopover(btn) {
   const info = store.unitInfo(u.id), locked = btn.classList.contains('locked');
   const pop = h(`<div class="pop" style="${locked ? 'background:var(--line);color:var(--muted)' : ''}"><h3 style="${locked ? 'color:var(--text)' : ''}">${esc(u.title)}</h3>
     <p>${esc(data.topicTitle(u.subject, u.topic))} · ${u.items.length} questions${info.crowns ? ` · level ${info.crowns}/5` : ''}</p>
+    ${(() => { const tc = find.topicCoverage(find.coverageCached(u.subject), u.topic); return tc && tc.n ? `<p>📄 Comes up in ${tc.paperCount} past papers, most recently ${tc.last}.</p>` : ''; })()}
     ${locked ? '<p>Finish the lesson before this one to unlock it.</p><button class="btn small" data-jump style="width:100%">Unlock anyway</button>' : `<button class="btn" data-start>${info.crowns ? (info.crowns >= 5 ? 'Practise' : 'Next level') : 'Start'} +${unitXP(u)} XP</button>`}</div>`);
   pop.onclick = e => e.stopPropagation();
   $$('.node-wrap.open').forEach(w => w.classList.remove('open'));
@@ -468,6 +487,7 @@ async function renderPapers() {
   const hist = store.get().mocks.filter(m => m.subject === s.code).slice(0, 8);
   const main = shell('mock', `<h1>Past papers</h1>
     <form class="search" id="sf"><input class="field grow" name="q" placeholder="Find a question, e.g. Q1 9702/mj/11" autocomplete="off" autocapitalize="off"><button class="btn small" style="width:auto">Find</button></form>
+    ${(() => { const C = cov(s.code); return C ? `<p class="muted small">Search ${C.paperCount} indexed ${s.name} papers from ${C.from} to ${C.to} by code. The index has each question's topic, marks and difficulty, not its wording.</p>` : ''; })()}
     ${bulkBar()}
     <div class="row"><button class="btn green" data-import>＋ Import a paper</button><button class="btn ghost" data-bulk style="width:auto">Many</button></div>
     <div id="plist"><p class="muted small center">Loading your papers…</p></div>
@@ -641,9 +661,12 @@ async function renderFind(q) {
       if (mine.some(m => m.component === p.component && m.variant === p.variant && m.year === p.year && find.normSession(m.session) === p.sess)) continue;
       let qs = await find.questionsFor(p.id);
       if (parsed.q) qs = qs.filter(x => find.qNum(x) === parsed.q && (!parsed.part || String(x.part).toLowerCase().startsWith(parsed.part)));
-      html += `<div class="card"><b>${esc(find.paperLabel(p))}</b> <span class="muted small">index only</span>${qs.slice(0, 20).map(x => {
+      html += `<div class="card"><b>${esc(find.paperLabel(p))}</b> <span class="muted small">index only · import the paper to practise these exact questions</span>${qs.slice(0, 40).map(x => {
         const code = x.qb_topics?.code || ''; const its = data.itemsFor(parsed.subject, code).filter(i => Math.abs(i.difficulty - (x.difficulty || 3)) <= 1); const nPrac = its.filter(i => i.source !== 'import').length;
-        return `<div class="mrow"><span class="t">Q${esc(x.question_no)}${x.part ? '(' + esc(x.part) + ')' : ''} · ${esc(code)} ${esc(x.qb_topics?.title || '')}</span><span class="pill">${x.marks ?? '?'} mk · diff ${x.difficulty ?? '?'}</span>${its.length ? `<button class="btn small" data-sim="${esc(code)}|${x.difficulty || 3}" style="width:auto">Similar (${its.length - nPrac} past, ${nPrac} practice)</button>` : ''}</div>`;
+        return `<div class="idxrow"><div class="row"><b class="grow">Q${esc(x.question_no)}${x.part ? '(' + esc(x.part) + ')' : ''}</b><span class="pill">${x.marks ?? '?'} mark${x.marks === 1 ? '' : 's'} · difficulty ${x.difficulty ?? '?'}/5</span></div>
+          ${x.descriptor ? `<div>${esc(x.descriptor)}${x.question_type ? ` <span class="muted small">· ${esc(x.question_type)}</span>` : ''}</div>` : ''}
+          <div class="muted small">Topic ${esc(code)} ${esc(x.qb_topics?.title || data.topicTitle(parsed.subject, code))}</div>
+          ${its.length ? `<button class="btn small ghost" data-sim="${esc(code)}|${x.difficulty || 3}" style="margin-top:6px">Practise similar (${its.length - nPrac} past-paper, ${nPrac} practice)</button>` : ''}</div>`;
       }).join('') || '<p class="muted small">No matching question in the index.</p>'}
       ${p.qp_url ? `<p class="small"><a href="${esc(p.qp_url)}" target="_blank" rel="noopener">Question paper PDF</a>${p.ms_url ? ` · <a href="${esc(p.ms_url)}" target="_blank" rel="noopener">Mark scheme</a>` : ''}</p>` : ''}</div>`;
     }
@@ -861,8 +884,24 @@ function renderStats() {
     <div class="card"><div class="row"><b class="grow">XP this week</b><span class="muted small">goal ${st.goal}/day</span></div>${chart}</div>
     <div class="card"><b>Mastery by subject</b>${subjRows}</div>
     <div class="card"><b>${s.name} topics</b>${topics.length ? topics.map(({ t, its }) => { const m = store.mastery(its); return `<div class="mrow"><span class="t">${esc(t.code)} ${esc(t.title)}</span><div class="bar"><i style="width:${pct(m)}%"></i></div><span class="pc">${pct(m)}%</span></div>`; }).join('') : '<p class="muted small">No questions yet.</p>'}</div>
+    ${examCard(s)}
     ${st.mocks.length ? `<div class="card"><b>Recent mocks</b>${st.mocks.slice(0, 6).map(m => `<div class="mrow"><span class="t">${data.subjectInfo(m.subject)?.short} P${m.component} · ${new Date(m.date).toLocaleDateString()}</span><div class="bar"><i style="width:${m.pct}%"></i></div><span class="pc">${m.pct}%</span></div>`).join('')}</div>` : ''}`);
   void main;
+}
+
+function examCard(s) {
+  const C = cov(s.code);
+  if (!C) return `<div class="card"><b>Where the marks are</b><p class="muted small">Loading the past-paper index…</p></div>`;
+  const leaves = data.topicTree(s.code).flatMap(sec => (sec.children.length ? sec.children : [sec]));
+  const rows = leaves.map(t => ({ t, c: find.topicCoverage(C, t.code), m: store.mastery(data.itemsFor(s.code, t.code)) })).filter(x => x.c.n).sort((a, b) => b.c.marks - a.c.marks);
+  if (!rows.length) return '';
+  const top = rows[0].c.share;
+  // topics worth the most marks where you're weakest
+  const focus = rows.slice(0, 15).filter(x => x.m < 0.5).slice(0, 3);
+  return `<div class="card"><b>Where the marks are</b><p class="muted small">Share of ${s.name} marks per topic across ${C.paperCount} past papers (${C.from} to ${C.to}). The bar is exam weight; the % on the right is your mastery.</p>
+    ${focus.length ? `<p class="small">Worth focusing on: ${focus.map(x => `<b>${esc(x.t.code)} ${esc(x.t.title)}</b>`).join(', ')}.</p>` : ''}
+    ${rows.slice(0, 12).map(x => `<div class="mrow"><span class="t">${esc(x.t.code)} ${esc(x.t.title)} <span class="muted small">${sharePct(x.c.share)}%</span></span><div class="bar gold"><i style="width:${Math.round(x.c.share / top * 100)}%"></i></div><span class="pc">${pct(x.m)}%</span></div>`).join('')}
+    ${rows.length > 12 ? `<details><summary class="small">All ${rows.length} topics</summary>${rows.slice(12).map(x => `<div class="mrow"><span class="t">${esc(x.t.code)} ${esc(x.t.title)} <span class="muted small">${sharePct(x.c.share)}%</span></span><div class="bar gold"><i style="width:${Math.round(x.c.share / top * 100)}%"></i></div><span class="pc">${pct(x.m)}%</span></div>`).join('')}</details>` : ''}</div>`;
 }
 
 // ---------- profile & settings ----------

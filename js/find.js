@@ -93,3 +93,53 @@ export async function questionsFor(paperId) {
 }
 export const qNum = q => parseInt(String(q.question_no).replace(/\D.*$/, ''), 10);
 export function paperLabel(p) { return `${p.subject_code}/${p.component}${p.variant ?? ''} · ${sessionName(p.sess)} ${p.year}`; }
+
+// ---------- exam coverage: how often each topic comes up in the past-paper index ----------
+// Reads only codes, marks and years (no question text) and keeps a copy on the phone for a day.
+const COV_KEY = 'alq-coverage-v1';
+let covMem = {};
+export function coverageCached(subject) {
+  if (covMem[subject]) return covMem[subject];
+  try { const all = JSON.parse(localStorage.getItem(COV_KEY)) || {}; if (all[subject]) return (covMem[subject] = all[subject]); } catch { /* */ }
+  return null;
+}
+export async function coverage(subject, { force } = {}) {
+  const have = coverageCached(subject);
+  if (have && !force && Date.now() - have.at < 86400000) return have;
+  const c = await sb();
+  const topics = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await c.from('qb_topics').select('id,code').eq('subject_code', subject).range(from, from + 999);
+    if (error) throw error; topics.push(...data); if (data.length < 1000) break;
+  }
+  const T = new Map(topics.map(t => [t.id, t.code]));
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await c.from('qb_past_questions').select('topic_id,marks,year,paper_id').eq('subject_code', subject).order('id').range(from, from + 999);
+    if (error) throw error; rows.push(...data); if (data.length < 1000) break;
+  }
+  const by = {};
+  let totalMarks = 0;
+  const papers = new Set(), years = new Set();
+  for (const r of rows) {
+    const code = T.get(r.topic_id); if (!code) continue;
+    const m = Number(r.marks) || 0; totalMarks += m;
+    const t = (by[code] ||= { n: 0, marks: 0, papers: [], last: 0 });
+    t.n++; t.marks += m; if (r.year > t.last) t.last = r.year;
+    if (!t.papers.includes(r.paper_id)) t.papers.push(r.paper_id);
+    papers.add(r.paper_id); if (r.year) years.add(r.year);
+  }
+  Object.values(by).forEach(t => { t.paperCount = t.papers.length; delete t.papers; });
+  const yrs = [...years].sort();
+  const out = { at: Date.now(), rows: rows.length, totalMarks, paperCount: papers.size, from: yrs[0], to: yrs[yrs.length - 1], by };
+  covMem[subject] = out;
+  try { const all = JSON.parse(localStorage.getItem(COV_KEY)) || {}; all[subject] = out; localStorage.setItem(COV_KEY, JSON.stringify(all)); } catch { /* */ }
+  return out;
+}
+// Coverage for a topic code, including its sub-topics (e.g. "9" sums 9.1, 9.2 …).
+export function topicCoverage(cov, code) {
+  if (!cov) return null;
+  let n = 0, marks = 0, last = 0, paperCount = 0;
+  for (const [k, t] of Object.entries(cov.by)) if (k === code || k.startsWith(code + '.')) { n += t.n; marks += t.marks; last = Math.max(last, t.last); paperCount = Math.max(paperCount, t.paperCount); }
+  return { n, marks, last, share: cov.totalMarks ? marks / cov.totalMarks : 0, paperCount, ofPapers: cov.paperCount };
+}

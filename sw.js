@@ -1,5 +1,5 @@
 // Offline support: app files are cached; network first for the page so updates arrive quickly.
-const VERSION = 'alq-v6';
+const VERSION = 'alq-v7';
 const CORE = ['./', 'index.html', 'css/app.css', 'js/main.js', 'js/store.js', 'js/data.js', 'js/supa.js', 'js/config.js', 'js/question.js',
   'js/marking.js', 'js/render.js', 'js/ui.js', 'js/find.js', 'js/importer.js', 'data/9701.json', 'data/9702.json', 'data/9709.json', 'data/sample.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
