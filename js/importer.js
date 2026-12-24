@@ -246,7 +246,7 @@ export async function savePaper(result, editedItems) {
   const m = result.meta;
   const { data: paper, error } = await c.from('my_papers').upsert({
     code: result.code, subject: m.subject, session: m.session, year: m.year, component: m.component, variant: m.variant,
-    title: result.code, pdf_path: result.pdfPath, ms_path: result.msPath, status: 'ready',
+    title: result.code, pdf_path: result.pdfPath, ms_path: result.msPath, status: editedItems.some(i => i.needsAnswer) ? 'check' : 'ready',
     question_count: editedItems.length, total_marks: editedItems.reduce((s, i) => s + (i.marks || 0), 0),
   }, { onConflict: 'user_id,code' }).select().single();
   if (error) throw error;
@@ -291,4 +291,36 @@ export async function signedPdf(path) {
   const c = await sb();
   const { data } = await c.storage.from('papers').createSignedUrl(path.replace(/^sb:/, ''), 3600);
   return data?.signedUrl || null;
+}
+
+// ---------- bulk import ----------
+// Pair question papers with their mark schemes using the file names (e.g. 9702_s23_qp_12.pdf + 9702_s23_ms_12.pdf).
+export function pairFiles(files) {
+  const papers = new Map(), problems = [];
+  for (const f of files) {
+    const name = String(f.name || '');
+    const lower = name.toLowerCase();
+    const kind = /(^|[_\-\s.])ms([_\-\s.]|$)|mark ?scheme/.test(lower) ? 'ms' : /(^|[_\-\s.])qp([_\-\s.]|$)|question ?paper/.test(lower) ? 'qp' : 'qp';
+    const m = metaFromName(name.replace(/(^|[_\-\s.])(qp|ms)(?=[_\-\s.]|$)/i, '$1'));
+    if (!m.subject || !m.session || !m.year || !m.component) { problems.push({ name, reason: 'The file name needs a code like 9702_s23_qp_12.pdf' }); continue; }
+    const code = canonicalCode(m);
+    const entry = papers.get(code) || { code, meta: m, qp: null, ms: null };
+    if (entry[kind]) problems.push({ name, reason: `Another ${kind === 'qp' ? 'question paper' : 'mark scheme'} has the same code ${code}` });
+    else entry[kind] = f;
+    papers.set(code, entry);
+  }
+  for (const e of papers.values()) if (!e.qp) problems.push({ name: e.ms?.name || e.code, reason: 'Mark scheme without its question paper' });
+  const jobs = [...papers.values()].filter(e => e.qp).sort((a, b) => a.code.localeCompare(b.code));
+  return { jobs, problems };
+}
+
+// Reopen a saved paper so its questions can be checked and corrected.
+export async function loadPaperForReview(paper) {
+  const c = await sb();
+  const { data, error } = await c.from('my_items').select('item,sort').eq('paper_id', paper.id).order('sort');
+  if (error) throw error;
+  return {
+    code: paper.code, items: data.map(r => r.item), pdfPath: paper.pdf_path, msPath: paper.ms_path, answersFound: null,
+    meta: { subject: paper.subject, session: paper.session, year: paper.year, component: paper.component, variant: paper.variant },
+  };
 }

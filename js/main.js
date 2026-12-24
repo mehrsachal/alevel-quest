@@ -46,7 +46,7 @@ async function route() {
     case 'review': return args[0] === 'go' ? startReview() : renderReview();
     case 'mock': return args.length ? startMock(args[0], +args[1]) : renderPapers();
     case 'find': return renderFind(decodeURIComponent(args.join('/')));
-    case 'import': return renderImport();
+    case 'import': return args[0] === 'bulk' ? renderBulk() : renderImport();
     case 'stats': return renderStats();
     case 'me': return renderProfile();
     case 'auth': return renderAuth(args[0] || 'signin');
@@ -462,7 +462,8 @@ async function renderPapers() {
   const hist = store.get().mocks.filter(m => m.subject === s.code).slice(0, 8);
   const main = shell('mock', `<h1>Past papers</h1>
     <form class="search" id="sf"><input class="field grow" name="q" placeholder="Find a question, e.g. Q1 9702/mj/11" autocomplete="off" autocapitalize="off"><button class="btn small" style="width:auto">Find</button></form>
-    <button class="btn green" data-import>＋ Import a paper</button>
+    ${bulkBar()}
+    <div class="row"><button class="btn green" data-import>＋ Import a paper</button><button class="btn ghost" data-bulk style="width:auto">Many</button></div>
     <div id="plist"><p class="muted small center">Loading your papers…</p></div>
     <h3 style="margin-top:22px">Mixed mocks</h3><p class="muted small">Built from all your questions on the topics each paper examines, timed to the real paper.</p>
     ${comps.map(c => { const plan = data.buildMock(s.code, c); return `<div class="card tap" data-c="${c.component}"><div class="row"><b class="grow">Paper ${c.component}: ${esc(c.name)}</b><span class="pill">${c.level === 'A' ? 'A Level' : 'AS'}</span></div>
@@ -470,12 +471,13 @@ async function renderPapers() {
     ${hist.length ? `<h3>Your mocks</h3>${hist.map(m => `<div class="mrow"><span class="t">${esc(m.title || 'Paper ' + m.component)} · ${new Date(m.date).toLocaleDateString()}</span><div class="bar ${m.pct >= 70 ? '' : 'gold'}"><i style="width:${m.pct}%"></i></div><span class="pc">${m.pct}%</span></div>`).join('')}` : ''}`);
   $('#sf', main).onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) go('#/find/' + encodeURIComponent(q)); };
   $('[data-import]', main).onclick = () => go('#/import');
+  $('[data-bulk]', main).onclick = () => go('#/import/bulk');
   $$('[data-c]', main).forEach(c => (c.onclick = () => mockIntro(s.code, +c.dataset.c)));
   const list = $('#plist', main);
   if (!user) { list.innerHTML = `<div class="card"><b>Sign in to import papers</b><p class="muted small">Imported papers are saved privately to your account, so only you can see them.</p><button class="btn small green" onclick="location.hash='#/auth/signin'">Sign in</button></div>`; return; }
   const papers = (await loadPapers()).filter(p => p.subject === s.code);
   if (!$('#plist')) return; // left the screen
-  list.innerHTML = papers.length ? papers.map(p => `<div class="card paper"><div class="grow"><b>${esc(p.code)}</b><div class="muted small">${p.question_count} questions · ${p.total_marks} marks</div></div>
+  list.innerHTML = papers.length ? papers.map(p => `<div class="card paper"><div class="grow"><b>${esc(p.code)}</b><div class="muted small">${p.question_count} questions · ${p.total_marks} marks${p.status === 'check' ? ' · <span style="color:var(--orange)">needs a check</span>' : ''}</div></div>
       <button class="btn small" data-mock="${p.id}" style="width:auto">Mock</button><button class="iconbtn" data-more="${p.id}" aria-label="More">⋯</button></div>`).join('')
     : `<p class="muted small center">No ${s.name} papers imported yet.</p>`;
   $$('[data-mock]', list).forEach(b => (b.onclick = () => paperMock(papers.find(p => p.id === b.dataset.mock))));
@@ -485,11 +487,13 @@ async function renderPapers() {
 function paperMenu(p) {
   const m = modal(`<h2>${esc(p.code)}</h2><p class="muted">${p.question_count} questions · ${p.total_marks} marks</p>
     <button class="btn green" data-a="practise">Practise these questions</button>
+    <button class="btn ghost" data-a="check">Check and fix questions</button>
     ${p.pdf_path ? '<button class="btn ghost" data-a="qp">Open the question paper</button>' : ''}${p.ms_path ? '<button class="btn ghost" data-a="ms">Open the mark scheme</button>' : ''}
     <button class="btn plain" data-a="del" style="color:var(--red)">Delete this paper</button>`);
   m.el.querySelectorAll('[data-a]').forEach(b => (b.onclick = async () => {
     const a = b.dataset.a;
     if (a === 'practise') { m.close(true); const its = itemsOfPaper(p.id); if (!its.length) return toast('No questions saved for this paper.'); runSession({ title: p.code, items: its.slice(0, 15), mode: 'practice' }); }
+    if (a === 'check') { m.close(true); return reviewSavedPaper(p); }
     if (a === 'qp' || a === 'ms') { const url = await importer.signedPdf(a === 'qp' ? p.pdf_path : p.ms_path); if (url) window.open(url, '_blank', 'noopener'); }
     if (a === 'del') { m.close(true); if (await confirmBox('Delete ' + esc(p.code) + '?', 'Its questions, diagrams and PDFs will be removed from your account. Your progress on them stays in your history.', 'Delete', 'Cancel', true)) { try { await importer.deletePaper(p); papersCache = null; await data.refresh(); toast('Paper deleted'); route(); } catch (e) { toast('Could not delete: ' + (e.message || e)); } } }
   }));
@@ -643,12 +647,108 @@ async function renderFind(q) {
   $$('[data-sim]', res).forEach(b => (b.onclick = () => { const [code, d] = b.dataset.sim.split('|'); const sim = data.itemsFor(parsed.subject, code).filter(i => Math.abs(i.difficulty - +d) <= 1); runSession({ title: 'Similar questions', items: data.shuffle(sim).slice(0, 8), mode: 'practice' }); }));
 }
 
+
+// ---------- bulk import: a queue that keeps running while you use the rest of the app ----------
+const bulk = { jobs: [], running: false, skipped: [], listeners: new Set(), wake: null };
+function bulkChanged() { bulk.listeners.forEach(f => f()); const b = document.getElementById('bulkbar'); if (b) b.outerHTML = bulkBar(); }
+function bulkBar() {
+  if (!bulk.jobs.length) return '<div id="bulkbar"></div>';
+  const done = bulk.jobs.filter(j => ['saved', 'check', 'failed', 'skipped'].includes(j.status)).length;
+  return `<div id="bulkbar" class="card tap row" onclick="location.hash='#/import/bulk'"><span style="font-size:24px">${bulk.running ? '⏳' : '✅'}</span><div class="grow"><b>${bulk.running ? `Importing papers: ${done} of ${bulk.jobs.length} done` : `Bulk import finished: ${done} of ${bulk.jobs.length}`}</b>
+    <div class="bar" style="margin-top:6px"><i style="width:${Math.round(done / bulk.jobs.length * 100)}%"></i></div></div><span>›</span></div>`;
+}
+const STATUS_LABEL = { queued: '⏸ Waiting', working: '⏳ Reading', saved: '✅ Saved', check: '⚠️ Saved, needs a check', failed: '❌ Failed', skipped: '⏭ Already imported' };
+
+async function runBulk() {
+  if (bulk.running) return;
+  bulk.running = true; bulkChanged();
+  try { if ('wakeLock' in navigator) bulk.wake = await navigator.wakeLock.request('screen'); } catch { /* not allowed */ }
+  const existing = new Set((await loadPapers(true)).map(p => p.code));
+  for (const job of bulk.jobs) {
+    if (job.status !== 'queued') continue;
+    if (job.skipExisting && existing.has(job.code)) { job.status = 'skipped'; bulkChanged(); continue; }
+    job.status = 'working'; job.note = 'Starting…'; bulkChanged();
+    try {
+      const m = job.meta;
+      const topics = data.topicTree(m.subject).flatMap(sec => (sec.children.length ? sec.children : [sec]));
+      const result = await importer.extractPaper({ qpFile: job.qp, msFile: job.ms, meta: m, subjectName: data.subjectInfo(m.subject).name, topics, onStatus: t => { job.note = t; bulkChanged(); } });
+      await applyIndex(result);
+      const leaf = new Set(topics.map(t => t.code));
+      const items = result.items.filter(it => it.stem || it.stemMedia || it.choices);
+      await importer.savePaper(result, items);
+      const flagged = items.filter(it => it.needsAnswer || !leaf.has(it.topic)).length;
+      job.status = flagged ? 'check' : 'saved';
+      job.note = `${items.length} questions${flagged ? `, ${flagged} to check` : ''}`;
+    } catch (e) { job.status = 'failed'; job.note = e.message || String(e); }
+    bulkChanged();
+  }
+  bulk.running = false;
+  try { await bulk.wake?.release(); } catch { /* */ }
+  papersCache = null; await data.refresh().catch(() => {});
+  bulkChanged(); sound('done');
+  const n = bulk.jobs.filter(j => j.status === 'saved' || j.status === 'check').length;
+  toast(`Bulk import finished: ${n} paper${n === 1 ? '' : 's'} saved`);
+}
+// Use the shared code index's topic and difficulty where it has this paper.
+async function applyIndex(result) {
+  const m = result.meta;
+  try {
+    const idx = await find.findPapers({ subject: m.subject, session: m.session, readings: [{ year: m.year, paper: { component: m.component, variant: m.variant } }] });
+    if (!idx.papers?.length) return;
+    const qs = await find.questionsFor(idx.papers[0].id);
+    result.items.forEach(it => { const x = qs.find(q => find.qNum(q) === it.q && (!q.part || String(q.part).toLowerCase().startsWith(String(it.part || '').toLowerCase()))); if (x) { if (x.qb_topics?.code) it.topic = x.qb_topics.code; if (x.difficulty) it.difficulty = x.difficulty; } });
+  } catch { /* index is optional */ }
+}
+
+function renderBulk() {
+  if (!user) { toast('Sign in first: imported papers are saved privately to your account.'); return go('#/auth/signin'); }
+  applyTheme();
+  const draw = () => {
+    const jobs = bulk.jobs;
+    app.innerHTML = `<main class="screen full"><button class="iconbtn" onclick="location.hash='#/mock'">✕</button><h1>Import many papers</h1>
+      ${importer.getKey() ? '' : `<div class="card"><b>Add your OpenRouter key first</b><p class="muted small">It stays on this phone and is only sent to OpenRouter.</p><input class="field" id="okey" placeholder="sk-or-…" autocomplete="off"><button class="btn small green" id="okeysave" style="margin-top:8px">Save key</button></div>`}
+      ${!jobs.length || !bulk.running ? `<p class="muted small">Pick all the question papers and mark schemes you want, in one go. The app pairs them by file name, like <b>9702_s23_qp_12.pdf</b> with <b>9702_s23_ms_12.pdf</b>, then reads and saves them one at a time.</p>
+        <label class="btn ghost" style="position:relative">Choose PDFs<input type="file" id="bfiles" accept="application/pdf" multiple style="position:absolute;inset:0;opacity:0"></label>
+        <div class="switch"><span>Skip papers I've already imported</span><input type="checkbox" id="bskip" checked></div>` : ''}
+      ${bulk.skipped.length ? `<details class="card small"><summary><b>${bulk.skipped.length} file${bulk.skipped.length > 1 ? 's' : ''} left out</b></summary>${bulk.skipped.map(p => `<div class="mrow"><span class="t">${esc(p.name)}</span></div><div class="muted small" style="margin:-6px 0 6px">${esc(p.reason)}</div>`).join('')}</details>` : ''}
+      ${jobs.length ? `<h3>${jobs.length} paper${jobs.length > 1 ? 's' : ''}</h3>${jobs.map(j => `<div class="card"><div class="row"><b class="grow">${esc(j.code)}</b><span class="pill">${j.ms ? 'with mark scheme' : 'no mark scheme'}</span></div>
+          <div class="small">${STATUS_LABEL[j.status]}${j.note ? ` · <span class="muted">${esc(j.note)}</span>` : ''}</div></div>`).join('')}` : ''}
+      ${jobs.some(j => j.status === 'queued') && !bulk.running ? `<button class="btn green" id="bgo">Import ${jobs.filter(j => j.status === 'queued').length} paper${jobs.filter(j => j.status === 'queued').length > 1 ? 's' : ''}</button>
+        <p class="muted small center">Keep the app open while it runs. You can use the rest of the app meanwhile; the screen stays on.</p>` : ''}
+      ${bulk.running ? '<p class="muted small center">Keep the app open. You can carry on learning; progress shows on the Papers tab.</p><button class="btn ghost" onclick="location.hash=\'#/\'">Learn while it runs</button>' : ''}
+      ${!bulk.running && jobs.length && !jobs.some(j => j.status === 'queued') ? '<button class="btn green" onclick="location.hash=\'#/mock\'">See my papers</button>' : ''}
+    </main>`;
+    $('#okeysave', app)?.addEventListener('click', () => { const v = $('#okey', app).value.trim(); if (!v) return; importer.setKey(v); toast('Key saved on this phone'); draw(); });
+    $('#bfiles', app)?.addEventListener('change', e => {
+      const { jobs: found, problems } = importer.pairFiles([...e.target.files]);
+      const skip = $('#bskip', app)?.checked !== false;
+      bulk.jobs = found.map(j => ({ ...j, status: 'queued', note: '', skipExisting: skip }));
+      bulk.skipped = problems;
+      draw();
+    });
+    $('#bskip', app)?.addEventListener('change', e => bulk.jobs.forEach(j => { if (j.status === 'queued') j.skipExisting = e.target.checked; }));
+    $('#bgo', app)?.addEventListener('click', () => { if (!importer.getKey()) return toast('Add your OpenRouter key first.'); runBulk(); draw(); });
+  };
+  const redraw = () => { if (location.hash === '#/import/bulk') draw(); };
+  bulk.listeners.add(redraw); cleanup.push(() => bulk.listeners.delete(redraw));
+  draw();
+}
+
+async function reviewSavedPaper(p) {
+  try {
+    const result = await importer.loadPaperForReview(p);
+    const topics = data.topicTree(p.subject).flatMap(sec => (sec.children.length ? sec.children : [sec]));
+    renderImportReview(result, topics, { existing: true });
+  } catch (e) { toast('Could not open this paper: ' + (e.message || e)); }
+}
+
 // ---------- importing a paper ----------
 function renderImport() {
   if (!user) { toast('Sign in first: imported papers are saved privately to your account.'); return go('#/auth/signin'); }
   const s = subj();
   applyTheme();
   app.innerHTML = `<main class="screen full"><button class="iconbtn" onclick="location.hash='#/mock'">✕</button><h1>Import a paper</h1>
+    <button class="btn ghost" onclick="location.hash='#/import/bulk'" style="margin-bottom:10px">Import many papers at once</button>
     <p class="muted small">Pick a question paper PDF from your phone, and its mark scheme if you have it. The app reads each question with your own OpenRouter key, cuts out the diagrams, links the answers and saves it all privately to your account.</p>
     ${importer.getKey() ? '' : `<div class="card"><b>Add your OpenRouter key first</b><p class="muted small">It stays on this phone and is only sent to OpenRouter.</p><input class="field" id="okey" placeholder="sk-or-…" autocomplete="off"><button class="btn small green" id="okeysave" style="margin-top:8px">Save key</button></div>`}
     <label class="lbl">Subject</label><select class="field" id="isub">${data.SUBJECTS.map(x => `<option value="${x.code}" ${x.code === s.code ? 'selected' : ''}>${x.name} (${x.code})</option>`).join('')}</select>
@@ -684,14 +784,7 @@ function renderImport() {
       const subjectName = data.subjectInfo(m.subject).name;
       const topics = data.topicTree(m.subject).flatMap(sec => (sec.children.length ? sec.children : [sec]));
       const result = await importer.extractPaper({ qpFile: qp, msFile: ms, meta: m, subjectName, topics, onStatus: t => (log.textContent = t) });
-      // use the shared code index's topic and difficulty where it has this paper
-      try {
-        const idx = await find.findPapers({ subject: m.subject, session: m.session, readings: [{ year: m.year, paper: { component: m.component, variant: m.variant } }] });
-        if (idx.papers?.length) {
-          const qs = await find.questionsFor(idx.papers[0].id);
-          result.items.forEach(it => { const x = qs.find(q => find.qNum(q) === it.q && (!q.part || String(q.part).toLowerCase().startsWith(String(it.part || '').toLowerCase()))); if (x) { if (x.qb_topics?.code) it.topic = x.qb_topics.code; if (x.difficulty) it.difficulty = x.difficulty; } });
-        }
-      } catch { /* index is optional */ }
+      await applyIndex(result);
       leave = true; leaveGuard = null;
       renderImportReview(result, topics);
     } catch (e) {
@@ -701,14 +794,14 @@ function renderImport() {
   };
 }
 
-async function renderImportReview(result, topics) {
+async function renderImportReview(result, topics, { existing = false } = {}) {
   applyTheme();
   const items = result.items;
   const shown = await importer.signImages(items).catch(() => items);
   const leafCodes = new Set(topics.map(t => t.code));
   const draw = () => {
     app.innerHTML = `<main class="screen full"><h1>Check ${esc(result.code)}</h1>
-      <p class="muted small">${items.length} questions found${result.answersFound ? `, ${result.answersFound} mark scheme answers read` : ', no mark scheme'}. Fix any topic, difficulty or answer, delete anything that isn't a question, then save.</p>
+      <p class="muted small">${existing ? `${items.length} questions saved` : `${items.length} questions found${result.answersFound ? `, ${result.answersFound} mark scheme answers read` : ', no mark scheme'}`}. Fix any topic, difficulty or answer, delete anything that isn't a question, then save.</p>
       ${items.map((it, i) => `<div class="revitem ${it.needsAnswer || !leafCodes.has(it.topic) ? 'warn' : ''}" data-i="${i}">
         <div class="row wrap"><span class="pill code">${esc(it.code)}</span><span class="pill">${esc(it.type)}</span><span class="pill">${it.marks} mk</span><span class="grow"></span><button class="iconbtn" data-del="${i}" aria-label="Delete">🗑</button></div>
         <div class="stem">${it.context?.text ? `<div class="muted small">${rich(it.context.text)}</div>` : ''}${rich(shown[i].stem)}${shown[i].stemMedia ? rich(shown[i].stemMedia) : ''}
@@ -720,19 +813,19 @@ async function renderImportReview(result, topics) {
             : it.type === 'numeric' ? `<span>Answer</span><input data-num="${i}" value="${esc(it.answer)}" size="8"> ${esc(it.unit_label || '')}`
             : `<span class="${it.needsAnswer ? '' : 'muted'}">${it.needsAnswer ? '⚠ no mark scheme answer' : 'self-marked'}</span>`}
         </div></div>`).join('')}
-      <button class="btn green" data-save>Save ${items.length} questions</button><button class="btn plain" data-cancel>Discard</button></main>`;
+      <button class="btn green" data-save>Save ${items.length} questions</button><button class="btn plain" data-cancel>${existing ? 'Close without changes' : 'Discard'}</button></main>`;
     $$('[data-del]', app).forEach(b => (b.onclick = () => { const i = +b.dataset.del; items.splice(i, 1); shown.splice(i, 1); draw(); }));
     $$('[data-topic]', app).forEach(x => (x.onchange = () => (items[+x.dataset.topic].topic = x.value)));
     $$('[data-diff]', app).forEach(x => (x.onchange = () => { const it = items[+x.dataset.diff]; it.difficulty = +x.value; it.xp = 10 + 5 * (it.difficulty - 1); }));
     $$('[data-ans]', app).forEach(x => (x.onchange = () => { const it = items[+x.dataset.ans]; it.answer = x.value === '' ? null : +x.value; it.needsAnswer = it.answer == null; }));
     $$('[data-num]', app).forEach(x => (x.onchange = () => { const it = items[+x.dataset.num]; const v = parseFloat(x.value); if (isFinite(v)) it.answer = v; }));
-    $('[data-cancel]', app).onclick = async () => { if (await confirmBox('Discard this import?', 'Nothing will be saved.', 'Discard', 'Keep checking', true)) go('#/mock'); };
+    $('[data-cancel]', app).onclick = async () => { if (existing) return go('#/mock'); if (await confirmBox('Discard this import?', 'Nothing will be saved.', 'Discard', 'Keep checking', true)) go('#/mock'); };
     $('[data-save]', app).onclick = async e => {
       const missing = items.filter(it => it.type === 'mcq' && it.answer == null).length;
       if (missing && !(await confirmBox('Some answers are missing', `${missing} multiple-choice question${missing > 1 ? 's have' : ' has'} no answer and won't appear in lessons until you add one.`, 'Save anyway', 'Go back'))) return;
       e.target.disabled = true; e.target.textContent = 'Saving…';
       try {
-        await importer.savePaper(result, items.filter(it => !(it.type === 'mcq' && it.answer == null)).map(it => ({ ...it, needsAnswer: undefined })));
+        await importer.savePaper(result, items.map(it => ({ ...it, needsAnswer: (it.type === 'mcq' && it.answer == null) || (it.type === 'selfmark' && !it.markscheme) || undefined })));
         papersCache = null; await data.refresh();
         toast('Saved ' + result.code); store.set({ subject: result.meta.subject }); go('#/mock');
       } catch (ex) { toast('Could not save: ' + (ex.message || ex)); e.target.disabled = false; e.target.textContent = 'Save'; }
